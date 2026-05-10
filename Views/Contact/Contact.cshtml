@@ -1,0 +1,622 @@
+﻿@*
+    Views/Home/Contact.cshtml
+    Prakant Electronics — Contact Us page
+    Green nature theme — matches Company.cshtml & _Layout.cshtml
+*@
+
+@{
+    ViewData["Title"] = "Contact Us — Prakant Electronics Pvt. Ltd.";
+    ViewData["MetaDescription"] = "Get in touch with Prakant Electronics. Address: 5B, SMIE, 20/2, Mathura Road, Faridabad – 121006 India. Phone: +91-8010833035. Email: info@prakant.com";
+}
+
+@section Styles {
+<style>
+    /* ── Shared design tokens (mirror Company.cshtml) ── */
+    :root {
+        --green-deep:    #1a4731;
+        --green-mid:     #2d6a4f;
+        --green-bright:  #40916c;
+        --green-light:   #74c69d;
+        --green-pale:    #b7e4c7;
+        --green-mist:    #d8f3dc;
+        --accent-lime:   #95d44a;
+        --text-dark:     #0f2d1e;
+        --text-body:     #2c4a38;
+        --text-muted:    #5a7a68;
+        --text-dim:      #8aab96;
+        --glass-bg:      rgba(255,255,255,0.65);
+        --glass-border:  rgba(45,106,79,0.15);
+        --glass-hover:   rgba(255,255,255,0.85);
+        --shadow-leaf:   0 8px 40px rgba(26,71,49,0.12);
+        --shadow-card:   0 4px 24px rgba(26,71,49,0.08);
+        --radius-lg:     22px;
+        --radius-md:     14px;
+        --radius-sm:     8px;
+        --font-display:  'Playfair Display', serif;
+        --font-body:     'Plus Jakarta Sans', sans-serif;
+        --font-mono:     'Fira Code', monospace;
+        --max-w:         1240px;
+        --ease:          cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ── Hero Banner ── */
+    .contact-hero {
+        background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+        padding: 80px 32px 70px;
+        position: relative;
+        overflow: hidden;
+    }
+    .contact-hero::before {
+        content: '🌿';
+        position: absolute; font-size: 260px;
+        right: -30px; top: -40px;
+        opacity: 0.07; transform: rotate(-15deg);
+        pointer-events: none;
+    }
+    .contact-hero::after {
+        content: '🍃';
+        position: absolute; font-size: 180px;
+        left: -20px; bottom: -30px;
+        opacity: 0.06; transform: rotate(20deg);
+        pointer-events: none;
+    }
+    .contact-hero-inner {
+        max-width: var(--max-w); margin: 0 auto;
+        position: relative; z-index: 1;
+    }
+    .breadcrumb-trail {
+        display: flex; align-items: center; gap: 8px;
+        font-family: var(--font-mono); font-size: 12px;
+        color: var(--green-pale); margin-bottom: 20px;
+        letter-spacing: 0.06em;
+    }
+    .breadcrumb-trail a { color: var(--accent-lime); text-decoration: none; transition: opacity 0.2s; }
+    .breadcrumb-trail a:hover { opacity: 0.8; }
+    .breadcrumb-sep { color: rgba(255,255,255,0.3); }
+    .contact-hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(36px, 5vw, 60px);
+        font-weight: 700; color: #fff;
+        line-height: 1.1; letter-spacing: -0.02em;
+    }
+    .contact-hero h1 span { color: var(--accent-lime); font-style: italic; }
+    .contact-hero-sub {
+        font-size: 17px; color: var(--green-pale);
+        margin-top: 14px; max-width: 520px; line-height: 1.7;
+    }
+
+    /* ── Reveal animation ── */
+    .reveal {
+        opacity: 0; transform: translateY(24px);
+        transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.22s; }
+
+    /* ── Section layout ── */
+    .contact-section { padding: 80px 32px; position: relative; }
+    .contact-inner {
+        max-width: var(--max-w); margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 52px;
+        align-items: start;
+    }
+
+    /* ════════════════════════════════════
+       LEFT — Contact Info Cards
+    ════════════════════════════════════ */
+    .info-col h2 {
+        font-family: var(--font-display);
+        font-size: clamp(24px, 3vw, 34px);
+        font-weight: 700; color: var(--text-dark);
+        margin-bottom: 8px; line-height: 1.2;
+    }
+    .info-col h2 span { color: var(--green-bright); }
+    .info-tagline {
+        font-size: 15px; color: var(--text-muted);
+        line-height: 1.7; margin-bottom: 32px;
+        max-width: 340px;
+    }
+    .info-cards { display: flex; flex-direction: column; gap: 16px; }
+    .info-card {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-radius: var(--radius-md);
+        padding: 20px 22px;
+        display: flex; align-items: flex-start; gap: 16px;
+        box-shadow: var(--shadow-card);
+        transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s, background 0.35s;
+        position: relative; overflow: hidden;
+    }
+    .info-card::after {
+        content: '';
+        position: absolute; left: 0; top: 0; bottom: 0;
+        width: 3px;
+        background: linear-gradient(180deg, var(--green-mid), var(--accent-lime));
+        transform: scaleY(0); transform-origin: top;
+        transition: transform 0.35s var(--ease);
+        border-radius: 3px 0 0 3px;
+    }
+    .info-card:hover {
+        transform: translateX(5px);
+        border-color: var(--green-light);
+        background: var(--glass-hover);
+        box-shadow: var(--shadow-leaf);
+    }
+    .info-card:hover::after { transform: scaleY(1); }
+    .info-icon {
+        width: 46px; height: 46px; flex-shrink: 0;
+        background: linear-gradient(135deg, var(--green-mist), var(--green-pale));
+        border: 1px solid var(--green-pale);
+        border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 20px;
+        transition: background 0.3s, transform 0.3s var(--ease);
+    }
+    .info-card:hover .info-icon {
+        background: linear-gradient(135deg, var(--green-pale), var(--green-light));
+        transform: scale(1.08) rotate(-4deg);
+    }
+    .info-content { flex: 1; }
+    .info-label {
+        font-family: var(--font-mono); font-size: 10.5px;
+        letter-spacing: 0.2em; text-transform: uppercase;
+        color: var(--green-bright); margin-bottom: 4px;
+    }
+    .info-value {
+        font-size: 15px; font-weight: 600;
+        color: var(--text-dark); line-height: 1.5;
+    }
+    .info-value a {
+        color: var(--text-dark); text-decoration: none;
+        transition: color 0.2s;
+    }
+    .info-value a:hover { color: var(--green-bright); }
+    .info-value .info-sub {
+        display: block; font-size: 13px;
+        font-weight: 400; color: var(--text-muted);
+        margin-top: 2px;
+    }
+
+    /* Social row */
+    .social-row {
+        display: flex; align-items: center; gap: 12px;
+        margin-top: 28px;
+    }
+    .social-label {
+        font-family: var(--font-mono); font-size: 11px;
+        letter-spacing: 0.15em; text-transform: uppercase;
+        color: var(--text-dim);
+    }
+    .social-links { display: flex; gap: 10px; }
+    .social-btn {
+        width: 38px; height: 38px;
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 13px; font-weight: 700;
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .social-btn:hover {
+        background: var(--green-mist);
+        border-color: var(--green-bright);
+        color: var(--green-deep);
+        transform: translateY(-2px);
+    }
+
+    /* ════════════════════════════════════
+       RIGHT — Contact Form
+    ════════════════════════════════════ */
+    .form-card {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-radius: var(--radius-lg);
+        padding: 44px 40px;
+        box-shadow: var(--shadow-leaf);
+    }
+    .form-title {
+        font-family: var(--font-display);
+        font-size: 26px; font-weight: 700;
+        color: var(--text-dark); margin-bottom: 6px;
+    }
+    .form-subtitle {
+        font-size: 14px; color: var(--text-muted);
+        margin-bottom: 28px; line-height: 1.6;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-row.single { grid-template-columns: 1fr; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-label {
+        font-family: var(--font-mono); font-size: 11px;
+        letter-spacing: 0.15em; text-transform: uppercase;
+        color: var(--green-mid);
+    }
+    .form-label .req { color: var(--accent-lime); margin-left: 2px; }
+    .form-input, .form-textarea, .form-select {
+        width: 100%;
+        background: rgba(255,255,255,0.75);
+        border: 1.5px solid var(--glass-border);
+        border-radius: var(--radius-sm);
+        padding: 12px 16px;
+        font-family: var(--font-body); font-size: 14.5px;
+        color: var(--text-dark);
+        transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+        outline: none;
+        -webkit-appearance: none;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-dim); }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+        border-color: var(--green-bright);
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(64,145,108,0.12);
+    }
+    .form-textarea {
+        resize: vertical; min-height: 120px; line-height: 1.65;
+    }
+    .form-submit {
+        display: inline-flex; align-items: center; gap: 10px;
+        background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+        color: #fff;
+        font-family: var(--font-body); font-size: 15px; font-weight: 600;
+        padding: 14px 32px;
+        border: none; border-radius: 50px; cursor: pointer;
+        box-shadow: 0 6px 24px rgba(45,106,79,0.35);
+        transition: transform 0.25s var(--ease), box-shadow 0.25s;
+        letter-spacing: 0.02em;
+        margin-top: 8px;
+    }
+    .form-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 36px rgba(45,106,79,0.50);
+    }
+    .form-submit:active { transform: translateY(0); }
+    .form-submit-arrow { transition: transform 0.2s; }
+    .form-submit:hover .form-submit-arrow { transform: translateX(4px); }
+
+    /* Validation feedback */
+    .field-error {
+        font-size: 12px; color: #c0392b;
+        font-family: var(--font-mono); display: none;
+    }
+    .form-group.has-error .form-input,
+    .form-group.has-error .form-textarea {
+        border-color: #e57373;
+        box-shadow: 0 0 0 3px rgba(229,115,115,0.12);
+    }
+    .form-group.has-error .field-error { display: block; }
+
+    /* Success message */
+    .form-success {
+        display: none;
+        background: linear-gradient(135deg, var(--green-mist), rgba(116,198,157,0.15));
+        border: 1px solid var(--green-pale);
+        border-radius: var(--radius-md);
+        padding: 20px 24px;
+        text-align: center;
+        margin-top: 16px;
+    }
+    .form-success.visible { display: block; }
+    .form-success-icon { font-size: 32px; margin-bottom: 8px; }
+    .form-success h4 {
+        font-family: var(--font-display); font-size: 18px;
+        color: var(--green-deep); margin-bottom: 6px;
+    }
+    .form-success p { font-size: 14px; color: var(--text-muted); }
+
+    /* ════════════════════════════════════
+       MAP SECTION
+    ════════════════════════════════════ */
+    .map-section { padding: 0 32px 80px; }
+    .map-inner {
+        max-width: var(--max-w); margin: 0 auto;
+    }
+    .map-label {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: var(--font-mono); font-size: 11px;
+        letter-spacing: 0.25em; text-transform: uppercase;
+        color: var(--green-mid); margin-bottom: 18px;
+    }
+    .map-label::before {
+        content: '';
+        width: 28px; height: 2px;
+        background: linear-gradient(90deg, var(--green-bright), var(--accent-lime));
+        border-radius: 2px;
+    }
+    .map-wrapper {
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--shadow-leaf);
+        position: relative;
+    }
+    .map-wrapper::before {
+        content: '';
+        position: absolute; inset: 0; z-index: 1;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(116,198,157,0.2);
+        pointer-events: none;
+    }
+    .map-wrapper iframe {
+        display: block; width: 100%; height: 380px; border: none;
+        filter: saturate(0.9) hue-rotate(10deg);
+        transition: filter 0.4s;
+    }
+    .map-wrapper:hover iframe { filter: saturate(1.1) hue-rotate(0deg); }
+
+    /* ── Responsive ── */
+    @@media (max-width: 1024px) {
+        .contact-inner { grid-template-columns: 1fr; }
+        .form-card { padding: 36px 28px; }
+    }
+    @@media (max-width: 768px) {
+        .contact-section { padding: 60px 20px; }
+        .map-section { padding: 0 20px 60px; }
+        .form-row { grid-template-columns: 1fr; }
+        .form-card { padding: 28px 20px; }
+        .social-row { flex-wrap: wrap; }
+    }
+    @@media (max-width: 480px) {
+        .contact-hero { padding: 70px 20px 56px; }
+    }
+</style>
+}
+
+@* ════════════════════════════════════════════════════
+   HERO BANNER
+════════════════════════════════════════════════════ *@
+<section class="contact-hero">
+    <div class="contact-hero-inner">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+            <a href="@Url.Action("Index","Home")">Home</a>
+            <span class="breadcrumb-sep">›</span>
+            <span>Contact Us</span>
+        </nav>
+        <h1><span>Contact</span> Us</h1>
+        <p class="contact-hero-sub">
+            We'd love to hear from you. Reach out for product enquiries, distributor opportunities,
+            or any other question — our team responds promptly.
+        </p>
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════
+   CONTACT INFO + FORM
+════════════════════════════════════════════════════ *@
+<section class="contact-section">
+    <div class="contact-inner">
+
+        @* ── LEFT: Info Cards ── *@
+        <div class="info-col reveal">
+            <h2>Get in <span>Touch</span></h2>
+            <p class="info-tagline">
+                Visit us at our manufacturing facility in Faridabad or reach us through
+                any of the channels below.
+            </p>
+
+            <div class="info-cards">
+
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <div class="info-content">
+                        <div class="info-label">Address</div>
+                        <div class="info-value">
+                            5B, SMIE, 20/2, Mathura Road
+                            <span class="info-sub">Faridabad – 121006, Haryana, India</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📞</div>
+                    <div class="info-content">
+                        <div class="info-label">Phone</div>
+                        <div class="info-value">
+                            <a href="tel:+918010833035">+91 – 8010833035</a>
+                            <span class="info-sub">Mon – Sat, 9 AM to 6 PM IST</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">✉️</div>
+                    <div class="info-content">
+                        <div class="info-label">E-Mail</div>
+                        <div class="info-value">
+                            <a href="mailto:info@prakant.com">info@prakant.com</a>
+                            <span class="info-sub">We reply within 1 business day</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🌐</div>
+                    <div class="info-content">
+                        <div class="info-label">Website</div>
+                        <div class="info-value">
+                            <a href="https://prakant.com" target="_blank" rel="noopener">www.prakant.com</a>
+                            <span class="info-sub">Product catalogue &amp; latest updates</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="social-row">
+                <span class="social-label">Follow us</span>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/company/prakantelectronics/" class="social-btn" target="_blank" rel="noopener" title="LinkedIn">in</a>
+                    <a href="https://www.facebook.com/prakantelectronics" class="social-btn" target="_blank" rel="noopener" title="Facebook">f</a>
+                    <a href="https://www.instagram.com/explore/locations/640274886025544/prakant-electronics-pvt-ltd/" class="social-btn" target="_blank" rel="noopener" title="Instagram">ig</a>
+                </div>
+            </div>
+        </div>
+
+        @* ── RIGHT: Contact Form ── *@
+        <div class="form-card reveal reveal-delay-1">
+            <div class="form-title">Let's Connect</div>
+            <p class="form-subtitle">Fill in the details below and we'll get back to you shortly.</p>
+
+            <form id="contactForm" asp-action="Contact" asp-controller="Home" method="post" novalidate>
+                @Html.AntiForgeryToken()
+
+                <div class="form-row single">
+                    <div class="form-group" id="group-name">
+                        <label class="form-label" for="contactName">Name <span class="req">*</span></label>
+                        <input type="text" id="contactName" name="Name" class="form-input"
+                               placeholder="Your full name" autocomplete="name" />
+                        <span class="field-error">Please enter your name.</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" id="group-email">
+                        <label class="form-label" for="contactEmail">Email <span class="req">*</span></label>
+                        <input type="email" id="contactEmail" name="Email" class="form-input"
+                               placeholder="you@company.com" autocomplete="email" />
+                        <span class="field-error">Please enter a valid email.</span>
+                    </div>
+                    <div class="form-group" id="group-phone">
+                        <label class="form-label" for="contactPhone">Phone <span class="req">*</span></label>
+                        <input type="tel" id="contactPhone" name="Phone" class="form-input"
+                               placeholder="+91 XXXXX XXXXX" autocomplete="tel" />
+                        <span class="field-error">Please enter your phone number.</span>
+                    </div>
+                </div>
+
+                <div class="form-row single">
+                    <div class="form-group">
+                        <label class="form-label" for="contactCompany">Company</label>
+                        <input type="text" id="contactCompany" name="Company" class="form-input"
+                               placeholder="Your company name (optional)" autocomplete="organization" />
+                    </div>
+                </div>
+
+                <div class="form-row single">
+                    <div class="form-group" id="group-message">
+                        <label class="form-label" for="contactMessage">Message</label>
+                        <textarea id="contactMessage" name="Message" class="form-textarea"
+                                  placeholder="Tell us about your requirement…"></textarea>
+                        <span class="field-error">Please enter your message.</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="form-submit">
+                    Send Message <span class="form-submit-arrow">→</span>
+                </button>
+            </form>
+
+            <div class="form-success" id="formSuccess">
+                <div class="form-success-icon">🌱</div>
+                <h4>Message Sent!</h4>
+                <p>Thank you for reaching out. Our team will get back to you within 1 business day.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════
+   GOOGLE MAP
+════════════════════════════════════════════════════ *@
+<section class="map-section">
+    <div class="map-inner reveal">
+        <p class="map-label">Find Us</p>
+        <div class="map-wrapper">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3510.8038759793326!2d77.31211471507659!3d28.364778482524155!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdc722ed6845d%3A0x4ab4864517619175!2sPrakant%20Electronics%20Pvt.%20Ltd.!5e0!3m2!1sen!2sin!4v1606401702723!5m2!1sen!2sin"
+                title="Prakant Electronics Location — Faridabad, India"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+(function () {
+    /* ── Scroll reveal ── */
+    var revealEls = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+
+    /* ── Client-side form validation ── */
+    var form = document.getElementById('contactForm');
+    if (!form) return;
+
+    function validate() {
+        var valid = true;
+
+        /* Name */
+        var nameGrp = document.getElementById('group-name');
+        var nameVal = document.getElementById('contactName').value.trim();
+        nameGrp.classList.toggle('has-error', nameVal.length < 2);
+        if (nameVal.length < 2) valid = false;
+
+        /* Email */
+        var emailGrp = document.getElementById('group-email');
+        var emailVal = document.getElementById('contactEmail').value.trim();
+        var emailOk = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/.test(emailVal);
+        emailGrp.classList.toggle('has-error', !emailOk);
+        if (!emailOk) valid = false;
+
+        /* Phone */
+        var phoneGrp = document.getElementById('group-phone');
+        var phoneVal = document.getElementById('contactPhone').value.trim();
+        phoneGrp.classList.toggle('has-error', phoneVal.length < 7);
+        if (phoneVal.length < 7) valid = false;
+
+        return valid;
+    }
+
+    /* Live clearing of errors */
+    ['contactName','contactEmail','contactPhone'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', function () {
+            this.closest('.form-group').classList.remove('has-error');
+        });
+    });
+
+    form.addEventListener('submit', function (e) {
+        if (!validate()) {
+            e.preventDefault();
+            /* Scroll to first error */
+            var firstErr = form.querySelector('.has-error .form-input, .has-error .form-textarea');
+            if (firstErr) firstErr.focus();
+        }
+        /* If valid, let the form POST normally to the MVC action.
+           Optionally swap to fetch() for AJAX below: */
+    });
+
+    /* ── Uncomment to use AJAX submit instead ──
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!validate()) return;
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        }).then(function (r) {
+            if (r.ok) {
+                form.style.display = 'none';
+                document.getElementById('formSuccess').classList.add('visible');
+            }
+        });
+    });
+    ── */
+})();
+</script>
+}

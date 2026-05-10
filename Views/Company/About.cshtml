@@ -1,0 +1,742 @@
+﻿@*
+    Views/Home/Company.cshtml
+    Prakant Electronics — About Us / Company page
+    Matches the green-nature theme; layout (nav + footer) lives in _Layout.cshtml
+*@
+
+@{
+    ViewData["Title"] = "About Us — Automotive & EV Parts Manufacturer";
+    ViewData["MetaDescription"] = "Prakant is a top-tier manufacturer and exporter of automotive and electric vehicle (EV) parts, specializing in components for electric vehicles, two-wheelers, three-wheelers, four-wheelers, and heavy-duty vehicles.";
+}
+
+@* ─── PAGE-SPECIFIC STYLES ─── *@
+@section Styles {
+<style>
+    /* ── Shared page tokens (extend site.css variables) ── */
+    :root {
+        --green-deep:    #1a4731;
+        --green-mid:     #2d6a4f;
+        --green-bright:  #40916c;
+        --green-light:   #74c69d;
+        --green-pale:    #b7e4c7;
+        --green-mist:    #d8f3dc;
+        --accent-lime:   #95d44a;
+        --text-dark:     #0f2d1e;
+        --text-body:     #2c4a38;
+        --text-muted:    #5a7a68;
+        --text-dim:      #8aab96;
+        --glass-bg:      rgba(255,255,255,0.65);
+        --glass-border:  rgba(45,106,79,0.15);
+        --glass-hover:   rgba(255,255,255,0.82);
+        --shadow-leaf:   0 8px 40px rgba(26,71,49,0.12);
+        --shadow-card:   0 4px 24px rgba(26,71,49,0.08);
+        --radius-lg:     22px;
+        --radius-md:     14px;
+        --font-display:  'Playfair Display', serif;
+        --font-body:     'Plus Jakarta Sans', sans-serif;
+        --font-mono:     'Fira Code', monospace;
+        --max-w:         1240px;
+        --ease:          cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ── Hero Banner ── */
+    .company-hero {
+        background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+        padding: 80px 32px 70px;
+        position: relative;
+        overflow: hidden;
+    }
+    .company-hero::before {
+        content: '🌿';
+        position: absolute; font-size: 260px;
+        right: -30px; top: -40px;
+        opacity: 0.07; transform: rotate(-15deg);
+        pointer-events: none;
+    }
+    .company-hero::after {
+        content: '🍃';
+        position: absolute; font-size: 180px;
+        left: -20px; bottom: -30px;
+        opacity: 0.06; transform: rotate(20deg);
+        pointer-events: none;
+    }
+    .company-hero-inner {
+        max-width: var(--max-w); margin: 0 auto;
+        position: relative; z-index: 1;
+    }
+    .breadcrumb-trail {
+        display: flex; align-items: center; gap: 8px;
+        font-family: var(--font-mono); font-size: 12px;
+        color: var(--green-pale); margin-bottom: 20px;
+        letter-spacing: 0.06em;
+    }
+    .breadcrumb-trail a { color: var(--accent-lime); text-decoration: none; transition: opacity 0.2s; }
+    .breadcrumb-trail a:hover { opacity: 0.8; }
+    .breadcrumb-sep { color: rgba(255,255,255,0.3); }
+    .company-hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(36px, 5vw, 60px);
+        font-weight: 700; color: #fff;
+        line-height: 1.1; letter-spacing: -0.02em;
+    }
+    .company-hero h1 span { color: var(--accent-lime); font-style: italic; }
+    .company-hero-sub {
+        font-size: 17px; color: var(--green-pale);
+        margin-top: 14px; max-width: 560px; line-height: 1.7;
+    }
+
+    /* ── Section shared ── */
+    .page-section { padding: 80px 32px; position: relative; }
+    .section-inner { max-width: var(--max-w); margin: 0 auto; }
+    .section-label {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: var(--font-mono); font-size: 11px;
+        letter-spacing: 0.25em; text-transform: uppercase;
+        color: var(--green-mid); margin-bottom: 12px;
+    }
+    .section-label::before {
+        content: '';
+        width: 28px; height: 2px;
+        background: linear-gradient(90deg, var(--green-bright), var(--accent-lime));
+        border-radius: 2px; flex-shrink: 0;
+    }
+    .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(26px, 3.5vw, 40px);
+        font-weight: 700; color: var(--text-dark);
+        line-height: 1.15; margin-bottom: 20px;
+    }
+    .section-title span { color: var(--green-bright); }
+
+    /* ── Reveal animation ── */
+    .reveal {
+        opacity: 0; transform: translateY(24px);
+        transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.10s; }
+    .reveal-delay-2 { transition-delay: 0.20s; }
+    .reveal-delay-3 { transition-delay: 0.30s; }
+
+    /* ── Glass card ── */
+    .glass-card {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        transition: background 0.4s var(--ease), border-color 0.4s, transform 0.4s var(--ease), box-shadow 0.4s;
+    }
+    .glass-card:hover {
+        background: var(--glass-hover);
+        border-color: rgba(64,145,108,0.3);
+        box-shadow: var(--shadow-leaf);
+        transform: translateY(-4px);
+    }
+
+    /* ════════════════════════════════════════
+       1. WHO WE ARE
+    ════════════════════════════════════════ */
+    .who-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 40px; align-items: start;
+        margin-top: 8px;
+    }
+    .who-text p {
+        font-size: 15.5px; line-height: 1.8;
+        color: var(--text-muted); margin-bottom: 16px;
+    }
+    .who-text a { color: var(--green-mid); text-decoration: underline; text-underline-offset: 3px; }
+    .who-text a:hover { color: var(--green-bright); }
+    .who-text strong { color: var(--text-dark); }
+    .sister-card {
+        background: linear-gradient(160deg, rgba(255,255,255,0.80), var(--green-mist));
+        border: 1px solid var(--green-pale);
+        border-radius: var(--radius-lg);
+        padding: 30px 28px;
+        box-shadow: var(--shadow-card);
+    }
+    .sister-card-label {
+        font-family: var(--font-mono); font-size: 10px;
+        letter-spacing: 0.2em; text-transform: uppercase;
+        color: var(--green-bright); margin-bottom: 10px;
+    }
+    .sister-card h3 {
+        font-family: var(--font-display);
+        font-size: 20px; font-weight: 700;
+        color: var(--text-dark); margin-bottom: 12px;
+    }
+    .sister-card p {
+        font-size: 14px; line-height: 1.75; color: var(--text-muted);
+    }
+    .sister-card a { color: var(--green-mid); text-decoration: underline; }
+
+    /* ════════════════════════════════════════
+       2. HISTORY TIMELINE
+    ════════════════════════════════════════ */
+    .history-section { background: linear-gradient(160deg, #f2f7f2 0%, var(--green-mist) 100%); }
+    .timeline {
+        position: relative;
+        margin-top: 48px;
+        padding: 0 0 20px;
+    }
+    /* Central vertical line */
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 50%; top: 0; bottom: 0;
+        width: 2px;
+        background: linear-gradient(180deg, var(--green-bright), var(--accent-lime));
+        transform: translateX(-50%);
+        border-radius: 2px;
+    }
+    .tl-item {
+        display: flex;
+        width: 100%;
+        margin-bottom: 40px;
+        position: relative;
+    }
+    /* Odd = right side content */
+    .tl-item.right { justify-content: flex-end; }
+    /* Even = left side content */
+    .tl-item.left  { justify-content: flex-start; }
+
+    .tl-card {
+        width: calc(50% - 48px);
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(12px);
+        border-radius: var(--radius-md);
+        padding: 22px 26px;
+        box-shadow: var(--shadow-card);
+        position: relative;
+        transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+    }
+    .tl-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--green-light);
+        box-shadow: var(--shadow-leaf);
+    }
+    /* Arrow pointing toward center line */
+    .tl-item.right .tl-card::before {
+        content: '';
+        position: absolute;
+        left: -10px; top: 22px;
+        width: 0; height: 0;
+        border-top: 9px solid transparent;
+        border-bottom: 9px solid transparent;
+        border-right: 10px solid var(--glass-border);
+    }
+    .tl-item.left .tl-card::before {
+        content: '';
+        position: absolute;
+        right: -10px; top: 22px;
+        width: 0; height: 0;
+        border-top: 9px solid transparent;
+        border-bottom: 9px solid transparent;
+        border-left: 10px solid var(--glass-border);
+    }
+    /* Center dot */
+    .tl-dot {
+        position: absolute;
+        left: 50%; top: 20px;
+        transform: translateX(-50%);
+        width: 18px; height: 18px;
+        background: linear-gradient(135deg, var(--green-mid), var(--accent-lime));
+        border: 3px solid #fff;
+        border-radius: 50%;
+        box-shadow: 0 0 0 3px rgba(64,145,108,0.2);
+        z-index: 2;
+        transition: transform 0.3s;
+    }
+    .tl-item:hover .tl-dot { transform: translateX(-50%) scale(1.3); }
+    .tl-year {
+        font-family: var(--font-display);
+        font-size: 28px; font-weight: 700;
+        color: var(--green-bright);
+        margin-bottom: 8px; line-height: 1;
+    }
+    .tl-desc {
+        font-size: 14px; line-height: 1.72; color: var(--text-muted);
+    }
+
+    /* ════════════════════════════════════════
+       3. MISSION / VISION / VALUES
+    ════════════════════════════════════════ */
+    .mvv-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px; margin-top: 10px;
+    }
+    .mvv-card {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(14px);
+        border-radius: var(--radius-lg);
+        padding: 34px 28px;
+        box-shadow: var(--shadow-card);
+        position: relative; overflow: hidden;
+        transition: transform 0.4s var(--ease), border-color 0.4s, box-shadow 0.4s;
+    }
+    .mvv-card::after {
+        content: '';
+        position: absolute; bottom: 0; left: 0; right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--green-mid), var(--accent-lime));
+        transform: scaleX(0); transform-origin: left;
+        transition: transform 0.4s var(--ease);
+    }
+    .mvv-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--green-light);
+        box-shadow: var(--shadow-leaf);
+    }
+    .mvv-card:hover::after { transform: scaleX(1); }
+    .mvv-icon {
+        width: 52px; height: 52px;
+        background: linear-gradient(135deg, var(--green-mist), var(--green-pale));
+        border: 1px solid var(--green-pale);
+        border-radius: 14px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 24px; margin-bottom: 20px;
+    }
+    .mvv-title {
+        font-family: var(--font-display);
+        font-size: 22px; font-weight: 700;
+        color: var(--text-dark); margin-bottom: 12px;
+    }
+    .mvv-body {
+        font-size: 14.5px; line-height: 1.78; color: var(--text-muted);
+    }
+    .mvv-body p { margin-bottom: 10px; }
+    .mvv-body p:last-child { margin-bottom: 0; }
+    .mvv-body strong { color: var(--text-dark); }
+
+    /* ════════════════════════════════════════
+       4. FUTURE SECTION
+    ════════════════════════════════════════ */
+    .future-section { background: var(--green-deep); }
+    .future-inner {
+        max-width: var(--max-w); margin: 0 auto;
+        display: grid; grid-template-columns: 1fr auto;
+        gap: 60px; align-items: center;
+    }
+    .future-label {
+        font-family: var(--font-mono); font-size: 11px;
+        letter-spacing: 0.25em; text-transform: uppercase;
+        color: var(--accent-lime); margin-bottom: 14px;
+        display: flex; align-items: center; gap: 8px;
+    }
+    .future-label::before { content: ''; width: 28px; height: 2px; background: var(--accent-lime); border-radius: 2px; }
+    .future-inner h2 {
+        font-family: var(--font-display);
+        font-size: clamp(26px, 3.5vw, 40px);
+        font-weight: 700; color: #fff;
+        line-height: 1.15; margin-bottom: 18px;
+    }
+    .future-inner h2 em { color: var(--accent-lime); }
+    .future-inner p {
+        font-size: 16px; line-height: 1.8; color: var(--green-pale);
+        max-width: 600px;
+    }
+    .future-robot {
+        width: 160px; height: 160px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+    }
+    .future-robot img { width: 120px; height: 120px; object-fit: contain; filter: brightness(1.1); }
+
+    /* ════════════════════════════════════════
+       5. QUALITY POLICY
+    ════════════════════════════════════════ */
+    .quality-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 48px; align-items: start;
+    }
+    .quality-text h2 {
+        font-family: var(--font-display);
+        font-size: clamp(24px, 3vw, 36px);
+        font-weight: 700; color: var(--text-dark);
+        margin-bottom: 18px;
+    }
+    .quality-text p {
+        font-size: 15px; line-height: 1.8; color: var(--text-muted); margin-bottom: 14px;
+    }
+    .quality-commitments {
+        margin-top: 20px;
+    }
+    .quality-commitments h3 {
+        font-family: var(--font-display); font-size: 18px;
+        font-weight: 600; color: var(--text-dark); margin-bottom: 14px;
+    }
+    .commitment-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .commitment-list li {
+        display: flex; align-items: flex-start; gap: 12px;
+        font-size: 14.5px; line-height: 1.7; color: var(--text-muted);
+    }
+    .commitment-list li::before {
+        content: '✓';
+        width: 22px; height: 22px; flex-shrink: 0;
+        background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+        color: #fff; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 12px; font-weight: 700;
+        margin-top: 2px;
+    }
+    /* Cert gallery */
+    .cert-gallery {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .cert-img-card {
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--shadow-card);
+        transition: transform 0.35s var(--ease), box-shadow 0.35s;
+    }
+    .cert-img-card:hover {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: var(--shadow-leaf);
+    }
+    .cert-img-card img {
+        width: 100%; height: 220px;
+        object-fit: cover;
+        filter: saturate(0.9);
+        transition: filter 0.3s;
+    }
+    .cert-img-card:hover img { filter: saturate(1.1); }
+
+    /* ── Responsive ── */
+    @@media (max-width: 1024px) {
+        .who-grid    { grid-template-columns: 1fr; }
+        .mvv-grid    { grid-template-columns: 1fr 1fr; }
+        .quality-grid { grid-template-columns: 1fr; }
+        .cert-gallery { grid-template-columns: repeat(4, 1fr); }
+        .cert-img-card img { height: 140px; }
+        .future-inner { grid-template-columns: 1fr; }
+        .future-robot { display: none; }
+    }
+    @@media (max-width: 768px) {
+        .page-section { padding: 60px 20px; }
+        .timeline::before { left: 20px; }
+        .tl-item.right, .tl-item.left { justify-content: flex-end; }
+        .tl-card { width: calc(100% - 52px); }
+        .tl-dot  { left: 20px; }
+        .tl-item.right .tl-card::before,
+        .tl-item.left  .tl-card::before {
+            right: auto; left: -10px;
+            border-left: none;
+            border-right: 10px solid var(--glass-border);
+        }
+        .mvv-grid    { grid-template-columns: 1fr; }
+        .cert-gallery { grid-template-columns: 1fr 1fr; }
+    }
+</style>
+}
+
+@* ════════════════════════════════════════════════════════
+   1. HERO BANNER
+════════════════════════════════════════════════════════ *@
+<section class="company-hero">
+    <div class="company-hero-inner">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+            <a href="@Url.Action("Index","Home")">Home</a>
+            <span class="breadcrumb-sep">›</span>
+            <span>About Us</span>
+        </nav>
+        <h1><span>About</span> Prakant Electronics</h1>
+        <p class="company-hero-sub">
+            Leading OEM spare parts manufacturer and supplier — specializing in automotive and
+            EV electrical &amp; electronic components, engineered in India, trusted globally.
+        </p>
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════════
+   2. WHO WE ARE
+════════════════════════════════════════════════════════ *@
+<section class="page-section">
+    <div class="section-inner">
+        <p class="section-label reveal">Our Story</p>
+        <h2 class="section-title reveal">Who <span>We Are</span></h2>
+        <div class="who-grid">
+            <div class="who-text reveal">
+                <p>
+                    Prakant is a leading OEM spare parts manufacturer and supplier, specializing in a wide range
+                    of automotive and EV electrical and electronic components. As a trusted supplier in India,
+                    we serve various vehicle manufacturers, offering top-quality automotive parts and electric
+                    vehicle (EV) components at competitive prices.
+                </p>
+                <p>
+                    Our reputation for excellence is built on a comprehensive product range, affordable pricing,
+                    and outstanding service. With a focus on staying ahead of automotive and EV technology trends
+                    and production techniques, Prakant continuously evolves to provide innovative and reliable
+                    solutions for both automotive and electric vehicles.
+                </p>
+            </div>
+            <div class="sister-card reveal reveal-delay-1">
+                <div class="sister-card-label">🏭 Sister Company</div>
+                <h3>M/s. Shivalik Industries</h3>
+                <p>
+                    Located in Faridabad, Shivalik Industries is a recognized leader in the design and manufacture
+                    of premium <a href="https://prakant.com/product-category/automotive-mirrors/">automotive mirrors</a>,
+                    dashboard indicators, <a href="https://prakant.com/product-category/automotive-lights/">automotive lights</a>,
+                    and sensors. With exceptional design and development capabilities, Shivalik has established
+                    a strong reputation for delivering innovative, high-quality automotive solutions.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════════
+   3. OUR HISTORY — TIMELINE
+════════════════════════════════════════════════════════ *@
+<section class="page-section history-section">
+    <div class="section-inner">
+        <p class="section-label reveal">Since 1977</p>
+        <h2 class="section-title reveal">Our <span>History</span></h2>
+
+        <div class="timeline">
+
+            @* Item helper — alternating right / left *@
+            <div class="tl-item right reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <div class="tl-year">2019</div>
+                    <p class="tl-desc">Our consistent quality paved the way for increased demand, motivating us to diversify. We developed a BLDC motor and controller to keep up with the demands of our customers.</p>
+                </div>
+            </div>
+
+            <div class="tl-item left reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <div class="tl-year">2018</div>
+                    <p class="tl-desc">Marked another milestone by becoming the first manufacturer of Electronic Throttle in India for Euro VI vehicles.</p>
+                </div>
+            </div>
+
+            <div class="tl-item right reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <div class="tl-year">2016</div>
+                    <p class="tl-desc">Received certifications to TS16949 and ISO 9001, 14001, and 45001 quality management standards — reinforcing our commitment to global quality benchmarks.</p>
+                </div>
+            </div>
+
+            <div class="tl-item left reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <div class="tl-year">2015</div>
+                    <p class="tl-desc">Became the first developers and manufacturers of Electronic Throttle in India.</p>
+                </div>
+            </div>
+
+            <div class="tl-item right reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <div class="tl-year">2013</div>
+                    <p class="tl-desc">With diversification into e-vehicle auto parts, we commenced the manufacturing of DC-DC Converters for electric vehicles.</p>
+                </div>
+            </div>
+
+            <div class="tl-item left reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <div class="tl-year">2007</div>
+                    <p class="tl-desc">Started branching out to foreign markets and expanded exports to the USA, Europe, and other Middle Eastern and African countries.</p>
+                </div>
+            </div>
+
+            <div class="tl-item right reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <div class="tl-year">2003</div>
+                    <p class="tl-desc">The company reached the milestone of 25 years in business — a testament to its enduring quality and customer trust.</p>
+                </div>
+            </div>
+
+            <div class="tl-item left reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <div class="tl-year">1994</div>
+                    <p class="tl-desc">Started manufacturing of automotive horns — a product line that remains a cornerstone of our portfolio today.</p>
+                </div>
+            </div>
+
+            <div class="tl-item right reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <div class="tl-year">1990</div>
+                    <p class="tl-desc">With a distribution channel divided into 28 zones, Prakant Electronics became the leading manufacturer and supplier of automotive and electrical parts in India.</p>
+                </div>
+            </div>
+
+            <div class="tl-item left reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <div class="tl-year">1987</div>
+                    <p class="tl-desc">Converted from a proprietorship firm to a Private Limited Company, adding manufacturing of regulator, oil pressure switch, and voltage regulator.</p>
+                </div>
+            </div>
+
+            <div class="tl-item right reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <div class="tl-year">1980</div>
+                    <p class="tl-desc">Started the manufacturing of automobile electrical and electronic parts — including resistance and stop light switches.</p>
+                </div>
+            </div>
+
+            <div class="tl-item left reveal">
+                <div class="tl-dot"></div>
+                <div class="tl-card">
+                    <div class="tl-year">1977</div>
+                    <p class="tl-desc">Industry veteran Dr. P.N. Dubey laid the foundation of the company with an array of products: fan resistance, fan regulators, and solenoid.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════════
+   4. MISSION / VISION / VALUES
+════════════════════════════════════════════════════════ *@
+<section class="page-section">
+    <div class="section-inner">
+        <p class="section-label reveal">Our Foundation</p>
+        <h2 class="section-title reveal">Mission, Vision &amp; <span>Values</span></h2>
+        <div class="mvv-grid">
+
+            <div class="mvv-card reveal">
+                <div class="mvv-icon">🎯</div>
+                <div class="mvv-title">Mission</div>
+                <div class="mvv-body">
+                    <p>We strive to deliver exceptional products and services to our customers while maintaining the highest standard for courtesy, knowledge, and ethics.</p>
+                </div>
+            </div>
+
+            <div class="mvv-card reveal reveal-delay-1">
+                <div class="mvv-icon">🌱</div>
+                <div class="mvv-title">Vision</div>
+                <div class="mvv-body">
+                    <p>We seek to become an example in the automotive electrical and auto parts business by creating value and fostering initiatives to promote greater environmental responsibility.</p>
+                </div>
+            </div>
+
+            <div class="mvv-card reveal reveal-delay-2">
+                <div class="mvv-icon">💎</div>
+                <div class="mvv-title">Values</div>
+                <div class="mvv-body">
+                    <p><strong>Quality:</strong> We provide outstanding products and unsurpassed service that together deliver premium value to our customers.</p>
+                    <p><strong>Customer First:</strong> A huge part of our process is listening to client feedback to make sure you're well taken care of.</p>
+                    <p><strong>Made in India:</strong> Everything — from R&amp;D, Design, Production, to customer support — is delivered by our dedicated team in Faridabad, India.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════════
+   5. OUR FUTURE
+════════════════════════════════════════════════════════ *@
+<section class="page-section future-section">
+    <div class="future-inner reveal">
+        <div>
+            <p class="future-label">Looking Ahead</p>
+            <h2>The Road <em>Ahead</em></h2>
+            <p>
+                Prakant is always growing and evolving. As global demands change and the automotive market
+                transforms, we'll be at the forefront — leading the way with innovative solutions that will
+                solve tomorrow's challenges and define progress for years to come.
+            </p>
+        </div>
+        <div class="future-robot">
+            <img src="https://prakant.com/wp-content/uploads/2020/12/robot.png" alt="Innovation Robot" />
+        </div>
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════════
+   6. QUALITY POLICY + CERTIFICATIONS
+════════════════════════════════════════════════════════ *@
+<section class="page-section">
+    <div class="section-inner">
+        <p class="section-label reveal">ISO Certified</p>
+        <div class="quality-grid">
+
+            <div class="quality-text reveal">
+                <h2>Quality <span style="color:var(--green-bright);">Policy</span></h2>
+                <p>
+                    Quality is an integral part of Prakant's Corporate Business Principles. These principles guide
+                    our actions to deliver products and services that are safe, compliant, and preferred — essential
+                    for our ambition to be recognized and trusted to offer products and services that enhance a
+                    healthier relationship with the world.
+                </p>
+                <p>
+                    Prakant, being an innovative and cost-conscious automotive parts manufacturer, incorporates
+                    objectives like customer satisfaction, product realization, market expansion, and employee development.
+                </p>
+
+                <div class="quality-commitments">
+                    <h3>We are committed to:</h3>
+                    <ul class="commitment-list">
+                        <li>Providing customers with high-quality products and services which meet requirements and are fit for their purpose.</li>
+                        <li>Operating to the systems required by TS16949 / ISO 9001 / 14001 / 45001:2015.</li>
+                        <li>Enhancing the skills of management and staff through review and an active ongoing training policy.</li>
+                        <li>Promoting the culture of continual quality improvements and the philosophy of getting things right <em>"first time."</em></li>
+                        <li>Promoting the Quality Management System (QMS) through internal auditing, management review, and preventive action.</li>
+                    </ul>
+                    <p style="margin-top:16px;font-size:14px;color:var(--text-dim);">These objectives are set, reviewed, and communicated throughout the company.</p>
+                </div>
+            </div>
+
+            <div class="cert-gallery reveal reveal-delay-1">
+                <div class="cert-img-card">
+                    <img src="https://prakant.com/wp-content/uploads/2020/12/automotive-parts-exporter.jpg"
+                         alt="Prakant QMSAI ISO TS 16949-2016" />
+                </div>
+                <div class="cert-img-card">
+                    <img src="https://prakant.com/wp-content/uploads/2020/12/Prakant-MAEEPAS-ISO-9001-2015.jpg"
+                         alt="Prakant MAEEPAS ISO 9001-2015" />
+                </div>
+                <div class="cert-img-card">
+                    <img src="https://prakant.com/wp-content/uploads/2020/12/Prakant-OHSMS-ISO-45001-2018.jpg"
+                         alt="Prakant OHSMS ISO 45001-2018" />
+                </div>
+                <div class="cert-img-card">
+                    <img src="https://prakant.com/wp-content/uploads/2020/12/auto-parts-exporter.jpg"
+                         alt="Prakant EMS ISO 14001-2015" />
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@* ─── Page-specific scripts ─── *@
+@section Scripts {
+<script>
+    // Intersection Observer — scroll reveal
+    (function () {
+        var els = document.querySelectorAll('.reveal');
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    io.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+        els.forEach(function (el) { io.observe(el); });
+    })();
+</script>
+}

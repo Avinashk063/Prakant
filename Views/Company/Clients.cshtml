@@ -1,0 +1,644 @@
+﻿@*
+    Views/Home/Clients.cshtml
+    Prakant Electronics — Clients page
+    Green nature theme — matches Company.cshtml, Contact.cshtml, ManagementTeam.cshtml & BecomeDistributor.cshtml
+*@
+
+@{
+    ViewData["Title"] = "Our Clients — Prakant Electronics Pvt. Ltd.";
+    ViewData["MetaDescription"] = "Prakant Electronics proudly serves 100+ OEM clients across India and global markets — manufacturing automotive electrical & electronic products for leading vehicle manufacturers.";
+}
+
+@section Styles {
+<style>
+    /* ── Shared design tokens ── */
+    :root {
+        --green-deep:    #1a4731;
+        --green-mid:     #2d6a4f;
+        --green-bright:  #40916c;
+        --green-light:   #74c69d;
+        --green-pale:    #b7e4c7;
+        --green-mist:    #d8f3dc;
+        --accent-lime:   #95d44a;
+        --text-dark:     #0f2d1e;
+        --text-body:     #2c4a38;
+        --text-muted:    #5a7a68;
+        --text-dim:      #8aab96;
+        --glass-bg:      rgba(255,255,255,0.65);
+        --glass-border:  rgba(45,106,79,0.15);
+        --glass-hover:   rgba(255,255,255,0.85);
+        --shadow-leaf:   0 8px 40px rgba(26,71,49,0.12);
+        --shadow-card:   0 4px 24px rgba(26,71,49,0.08);
+        --radius-lg:     22px;
+        --radius-md:     14px;
+        --radius-sm:     8px;
+        --font-display:  'Playfair Display', serif;
+        --font-body:     'Plus Jakarta Sans', sans-serif;
+        --font-mono:     'Fira Code', monospace;
+        --max-w:         1240px;
+        --ease:          cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ── Hero Banner ── */
+    .clients-hero {
+        background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+        padding: 80px 32px 70px;
+        position: relative; overflow: hidden;
+    }
+    .clients-hero::before {
+        content: '🌿'; position: absolute; font-size: 260px;
+        right: -30px; top: -40px; opacity: 0.07;
+        transform: rotate(-15deg); pointer-events: none;
+    }
+    .clients-hero::after {
+        content: '🍃'; position: absolute; font-size: 180px;
+        left: -20px; bottom: -30px; opacity: 0.06;
+        transform: rotate(20deg); pointer-events: none;
+    }
+    .clients-hero-inner { max-width: var(--max-w); margin: 0 auto; position: relative; z-index: 1; }
+    .breadcrumb-trail {
+        display: flex; align-items: center; gap: 8px;
+        font-family: var(--font-mono); font-size: 12px;
+        color: var(--green-pale); margin-bottom: 20px; letter-spacing: 0.06em;
+    }
+    .breadcrumb-trail a { color: var(--accent-lime); text-decoration: none; transition: opacity 0.2s; }
+    .breadcrumb-trail a:hover { opacity: 0.8; }
+    .breadcrumb-sep { color: rgba(255,255,255,0.3); }
+    .clients-hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(36px, 5vw, 60px);
+        font-weight: 700; color: #fff;
+        line-height: 1.1; letter-spacing: -0.02em;
+    }
+    .clients-hero h1 span { color: var(--accent-lime); font-style: italic; }
+    .clients-hero-sub {
+        font-size: 17px; color: var(--green-pale);
+        margin-top: 14px; max-width: 560px; line-height: 1.7;
+    }
+    .clients-hero-pills {
+        display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px;
+    }
+    .client-pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(255,255,255,0.10);
+        border: 1px solid rgba(255,255,255,0.18);
+        border-radius: 100px; padding: 6px 16px 6px 10px;
+        font-family: var(--font-mono); font-size: 12px;
+        color: var(--green-pale); letter-spacing: 0.06em;
+    }
+    .client-pill-dot {
+        width: 7px; height: 7px; border-radius: 50%;
+        background: var(--accent-lime); box-shadow: 0 0 8px var(--accent-lime); flex-shrink: 0;
+    }
+
+    /* ── Reveal ── */
+    .reveal {
+        opacity: 0; transform: translateY(24px);
+        transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.10s; }
+    .reveal-delay-2 { transition-delay: 0.20s; }
+
+    /* ── Section label ── */
+    .section-label {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: var(--font-mono); font-size: 11px;
+        letter-spacing: 0.25em; text-transform: uppercase;
+        color: var(--green-mid); margin-bottom: 14px;
+    }
+    .section-label::before {
+        content: ''; width: 28px; height: 2px;
+        background: linear-gradient(90deg, var(--green-bright), var(--accent-lime));
+        border-radius: 2px; flex-shrink: 0;
+    }
+
+    /* ════════════════════════════════════
+       INTRO SECTION
+    ════════════════════════════════════ */
+    .intro-section { padding: 80px 32px 60px; }
+    .intro-inner { max-width: var(--max-w); margin: 0 auto; }
+    .intro-grid {
+        display: grid; grid-template-columns: 1.1fr 0.9fr;
+        gap: 52px; align-items: center; margin-top: 8px;
+    }
+    .intro-text p {
+        font-size: 16px; line-height: 1.85; color: var(--text-muted); margin-bottom: 16px;
+    }
+    .intro-text p:last-child { margin-bottom: 0; }
+    .intro-text strong { color: var(--text-dark); }
+    /* Stats cluster */
+    .intro-stats {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .intro-stat {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border-radius: var(--radius-md); padding: 24px 22px;
+        box-shadow: var(--shadow-card);
+        text-align: center;
+        transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+        position: relative; overflow: hidden;
+    }
+    .intro-stat::after {
+        content: ''; position: absolute;
+        bottom: 0; left: 0; right: 0; height: 3px;
+        background: linear-gradient(90deg, var(--green-mid), var(--accent-lime));
+        transform: scaleX(0); transform-origin: left;
+        transition: transform 0.35s var(--ease);
+    }
+    .intro-stat:hover { transform: translateY(-4px); border-color: var(--green-light); box-shadow: var(--shadow-leaf); }
+    .intro-stat:hover::after { transform: scaleX(1); }
+    .intro-stat-num {
+        font-family: var(--font-display);
+        font-size: 38px; font-weight: 700;
+        color: var(--green-bright); line-height: 1; margin-bottom: 6px;
+    }
+    .intro-stat-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+    /* ════════════════════════════════════
+       OEM BANNER
+    ════════════════════════════════════ */
+    .oem-banner {
+        background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+        padding: 64px 32px;
+        position: relative; overflow: hidden;
+    }
+    .oem-banner::before {
+        content: '🏭'; position: absolute;
+        font-size: 200px; right: -10px; top: -30px;
+        opacity: 0.06; pointer-events: none;
+    }
+    .oem-inner {
+        max-width: var(--max-w); margin: 0 auto;
+        display: grid; grid-template-columns: 1fr auto;
+        gap: 48px; align-items: center;
+    }
+    .oem-label {
+        font-family: var(--font-mono); font-size: 11px;
+        letter-spacing: 0.25em; text-transform: uppercase;
+        color: var(--accent-lime); margin-bottom: 12px;
+        display: flex; align-items: center; gap: 8px;
+    }
+    .oem-label::before { content: ''; width: 28px; height: 2px; background: var(--accent-lime); border-radius: 2px; }
+    .oem-inner h2 {
+        font-family: var(--font-display);
+        font-size: clamp(24px, 3.5vw, 38px);
+        font-weight: 700; color: #fff;
+        line-height: 1.15; margin-bottom: 14px;
+    }
+    .oem-inner h2 em { color: var(--accent-lime); font-style: italic; }
+    .oem-inner p { font-size: 15.5px; color: var(--green-pale); line-height: 1.75; max-width: 560px; }
+    .oem-btn {
+        display: inline-flex; align-items: center; gap: 10px;
+        background: var(--accent-lime);
+        color: var(--green-deep);
+        font-family: var(--font-body); font-size: 15px; font-weight: 700;
+        padding: 14px 32px; border-radius: 50px; text-decoration: none;
+        box-shadow: 0 6px 24px rgba(149,212,74,0.35);
+        transition: transform 0.25s var(--ease), box-shadow 0.25s;
+        flex-shrink: 0; white-space: nowrap;
+    }
+    .oem-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(149,212,74,0.50); }
+    .oem-btn-arrow { transition: transform 0.2s; }
+    .oem-btn:hover .oem-btn-arrow { transform: translateX(4px); }
+
+    /* ════════════════════════════════════
+       CLIENT GALLERY
+    ════════════════════════════════════ */
+    .gallery-section { padding: 80px 32px 96px; }
+    .gallery-inner { max-width: var(--max-w); margin: 0 auto; }
+    .gallery-header { margin-bottom: 44px; }
+    .gallery-header h2 {
+        font-family: var(--font-display);
+        font-size: clamp(26px, 3.5vw, 40px);
+        font-weight: 700; color: var(--text-dark);
+        line-height: 1.15; margin-bottom: 10px;
+    }
+    .gallery-header h2 span { color: var(--green-bright); }
+    .gallery-header p { font-size: 15px; color: var(--text-muted); line-height: 1.7; max-width: 560px; }
+
+    /* Masonry-style responsive grid */
+    .clients-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+    }
+    .client-card {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        aspect-ratio: 3/2;
+        box-shadow: var(--shadow-card);
+        position: relative;
+        transition: transform 0.4s var(--ease), border-color 0.4s, box-shadow 0.4s;
+        cursor: pointer;
+    }
+    .client-card:hover {
+        transform: translateY(-6px) scale(1.02);
+        border-color: var(--green-light);
+        box-shadow: 0 20px 48px rgba(26,71,49,0.18);
+        z-index: 2;
+    }
+    .client-card img {
+        width: 100%; height: 100%; object-fit: cover;
+        display: block;
+        filter: saturate(0.85) brightness(0.96);
+        transition: filter 0.4s var(--ease), transform 0.5s var(--ease);
+    }
+    .client-card:hover img {
+        filter: saturate(1.15) brightness(1.05);
+        transform: scale(1.08);
+    }
+    /* Overlay on hover */
+    .client-card-overlay {
+        position: absolute; inset: 0;
+        background: linear-gradient(160deg, rgba(26,71,49,0) 40%, rgba(26,71,49,0.55) 100%);
+        opacity: 0;
+        transition: opacity 0.4s;
+    }
+    .client-card:hover .client-card-overlay { opacity: 1; }
+    /* Zoom icon on hover */
+    .client-card-zoom {
+        position: absolute;
+        bottom: 10px; right: 12px;
+        width: 32px; height: 32px;
+        background: rgba(255,255,255,0.15);
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 14px; color: #fff;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 0.3s, transform 0.3s var(--ease);
+    }
+    .client-card:hover .client-card-zoom { opacity: 1; transform: translateY(0); }
+
+    /* ── Lightbox ── */
+    .lightbox-overlay {
+        display: none;
+        position: fixed; inset: 0; z-index: 9999;
+        background: rgba(10,22,16,0.92);
+        backdrop-filter: blur(8px);
+        align-items: center; justify-content: center;
+        padding: 24px;
+    }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-img {
+        max-width: 90vw; max-height: 85vh;
+        border-radius: var(--radius-md);
+        object-fit: contain;
+        box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+        border: 1px solid rgba(116,198,157,0.2);
+    }
+    .lightbox-close {
+        position: absolute; top: 24px; right: 28px;
+        width: 44px; height: 44px;
+        background: rgba(255,255,255,0.10);
+        border: 1px solid rgba(255,255,255,0.20);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 20px; color: #fff; cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,0.20); transform: rotate(90deg); }
+
+    /* ── CTA strip ── */
+    .cta-strip {
+        background: linear-gradient(160deg, #f2f7f2 0%, var(--green-mist) 100%);
+        padding: 64px 32px;
+    }
+    .cta-strip-inner {
+        max-width: var(--max-w); margin: 0 auto;
+        display: grid; grid-template-columns: 1fr auto;
+        gap: 40px; align-items: center;
+    }
+    .cta-strip h2 {
+        font-family: var(--font-display);
+        font-size: clamp(22px, 3vw, 34px); font-weight: 700;
+        color: var(--text-dark); margin-bottom: 10px;
+    }
+    .cta-strip h2 span { color: var(--green-bright); }
+    .cta-strip p { font-size: 15px; color: var(--text-muted); line-height: 1.75; max-width: 520px; }
+    .cta-btns { display: flex; gap: 14px; flex-wrap: wrap; flex-shrink: 0; }
+    .btn-primary {
+        display: inline-flex; align-items: center; gap: 10px;
+        background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+        color: #fff; font-size: 15px; font-weight: 600;
+        padding: 14px 28px; border-radius: 50px;
+        box-shadow: 0 6px 24px rgba(45,106,79,0.30);
+        text-decoration: none;
+        transition: transform 0.25s var(--ease), box-shadow 0.25s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(45,106,79,0.45); }
+    .btn-outline {
+        display: inline-flex; align-items: center; gap: 10px;
+        background: var(--glass-bg); border: 1.5px solid var(--glass-border);
+        color: var(--green-deep); font-size: 15px; font-weight: 500;
+        padding: 13px 28px; border-radius: 50px; text-decoration: none;
+        transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+    }
+    .btn-outline:hover { background: var(--green-mist); border-color: var(--green-bright); transform: translateY(-2px); }
+    .btn-arrow { transition: transform 0.2s; }
+    .btn-primary:hover .btn-arrow, .btn-outline:hover .btn-arrow { transform: translateX(4px); }
+
+    /* ── Responsive ── */
+    @@media (max-width: 1024px) {
+        .clients-grid { grid-template-columns: repeat(3, 1fr); }
+        .intro-grid { grid-template-columns: 1fr; }
+        .oem-inner { grid-template-columns: 1fr; }
+        .cta-strip-inner { grid-template-columns: 1fr; }
+        .cta-btns { justify-content: flex-start; }
+    }
+    @@media (max-width: 768px) {
+        .clients-hero { padding: 70px 20px 56px; }
+        .intro-section { padding: 60px 20px 44px; }
+        .oem-banner { padding: 48px 20px; }
+        .gallery-section { padding: 60px 20px 72px; }
+        .cta-strip { padding: 48px 20px; }
+        .clients-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .intro-stats { grid-template-columns: 1fr 1fr; }
+    }
+    @@media (max-width: 480px) {
+        .clients-grid { grid-template-columns: repeat(2, 1fr); }
+        .intro-stats { grid-template-columns: 1fr 1fr; }
+    }
+</style>
+}
+
+@* ════════════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════════════ *@
+<section class="clients-hero">
+    <div class="clients-hero-inner">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+            <a href="@Url.Action("Index","Home")">Home</a>
+            <span class="breadcrumb-sep">›</span>
+            <a href="@Url.Action("Company","Home")">Company</a>
+            <span class="breadcrumb-sep">›</span>
+            <span>Clients</span>
+        </nav>
+        <h1>Our <span>Clients</span></h1>
+        <p class="clients-hero-sub">
+            Honoured to serve some of India's best small and large organisations — in both the
+            private and government sector — with premium automotive &amp; EV components.
+        </p>
+        <div class="clients-hero-pills">
+            <span class="client-pill"><span class="client-pill-dot"></span>100+ Active Clients</span>
+            <span class="client-pill"><span class="client-pill-dot"></span>OEM Manufacturer</span>
+            <span class="client-pill"><span class="client-pill-dot"></span>Private &amp; Government Sector</span>
+        </div>
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════
+   INTRO + STATS
+════════════════════════════════════════════════════ *@
+<section class="intro-section">
+    <div class="intro-inner">
+        <p class="section-label reveal">Trusted Partners</p>
+        <div class="intro-grid">
+            <div class="intro-text reveal">
+                <p>
+                    At Prakant, we work with our customers every day to help create smart and unique solutions.
+                    We are honoured to serve some of the best small and large organizations in the private
+                    and government sector.
+                </p>
+                <p>
+                    Our client relationships are built on consistent quality, competitive pricing, and
+                    dedicated after-sales support — values that have earned us the trust of leading OEM
+                    vehicle manufacturers across India and international markets.
+                </p>
+            </div>
+            <div class="intro-stats reveal reveal-delay-1">
+                <div class="intro-stat">
+                    <div class="intro-stat-num" id="stat1">100+</div>
+                    <div class="intro-stat-label">Clients Nationwide</div>
+                </div>
+                <div class="intro-stat">
+                    <div class="intro-stat-num" id="stat2">35+</div>
+                    <div class="intro-stat-label">Years of Trust</div>
+                </div>
+                <div class="intro-stat">
+                    <div class="intro-stat-num" id="stat3">28</div>
+                    <div class="intro-stat-label">Distribution Zones</div>
+                </div>
+                <div class="intro-stat">
+                    <div class="intro-stat-num" id="stat4">50+</div>
+                    <div class="intro-stat-label">Products Available</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════
+   OEM BANNER
+════════════════════════════════════════════════════ *@
+<section class="oem-banner">
+    <div class="oem-inner reveal">
+        <div>
+            <p class="oem-label">Manufacturing Excellence</p>
+            <h2>OEM <em>Brands</em> We Serve</h2>
+            <p>
+                Manufacturers of <strong style="color:var(--accent-lime);">Automotive Electrical &amp; Electronics Products</strong> for
+                Original Equipment Automobile (OEM) Manufacturers — delivering precision-engineered
+                components that power India's leading vehicle brands.
+            </p>
+        </div>
+        <a href="@Url.Action("Index","Products")" class="oem-btn">
+            OEM Products <span class="oem-btn-arrow">→</span>
+        </a>
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════
+   CLIENT PHOTO GALLERY
+════════════════════════════════════════════════════ *@
+<section class="gallery-section">
+    <div class="gallery-inner">
+        <div class="gallery-header reveal">
+            <p class="section-label">Our Network</p>
+            <h2>Client <span>Gallery</span></h2>
+            <p>A glimpse into the organisations and brands we're proud to partner with every day.</p>
+        </div>
+
+        <div class="clients-grid reveal">
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/2.jpg" alt="Client Partner" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/3.jpg" alt="Electric Rickshaw Auto Parts Manufacturers" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/6.jpg" alt="Client Partner" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/13.jpg" alt="Electric Bikes Part Manufacturer" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/10.jpg" alt="Client Partner" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/17.jpg" alt="Electrical Electronic Components" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/12.jpg" alt="Electric Bikes Part Manufacturer" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/5.jpg" alt="Auto Parts Manufacturer for Heavy Vehicles" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/14.jpg" alt="E-Vehicle Spare Parts Exporter" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/1.jpg" alt="Client Partner" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/7.jpg" alt="Client Partner" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/9.jpg" alt="Client Partner" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/8.jpg" alt="E-Vehicle Spare Parts Manufacturer" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/4.jpg" alt="Automotive Parts Exporter" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/e-vehicle-auto-parts-manufacturer.jpg" alt="E-Vehicle Auto Parts Manufacturer" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/15.jpg" alt="E-Vehicle Spare Parts Exporter" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+            <div class="client-card">
+                <img src="https://prakant.com/wp-content/uploads/2020/11/11.jpg" alt="E-Bikes Part Manufacturer" loading="lazy" />
+                <div class="client-card-overlay"></div>
+                <span class="client-card-zoom">⤢</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@* ── Lightbox overlay ── *@
+<div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <img src="" alt="" class="lightbox-img" id="lightboxImg" />
+</div>
+
+@* ════════════════════════════════════════════════════
+   CTA STRIP
+════════════════════════════════════════════════════ *@
+<section class="cta-strip">
+    <div class="cta-strip-inner reveal">
+        <div>
+            <p class="section-label">Work With Us</p>
+            <h2>Become Part of Our <span>Network</span></h2>
+            <p>
+                Whether you're a vehicle manufacturer looking for a reliable OEM supplier or a business
+                exploring distribution partnerships — we'd love to hear from you.
+            </p>
+        </div>
+        <div class="cta-btns">
+            <a href="@Url.Action("BecomeDistributor","Home")" class="btn-primary">
+                Become a Distributor <span class="btn-arrow">→</span>
+            </a>
+            <a href="@Url.Action("Contact","Home")" class="btn-outline">
+                Contact Us <span class="btn-arrow">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+(function () {
+    /* Scroll reveal */
+    var els = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+
+    /* Lightbox */
+    var overlay   = document.getElementById('lightbox');
+    var lbImg     = document.getElementById('lightboxImg');
+    var lbClose   = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.client-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+            var src = card.querySelector('img').src;
+            var alt = card.querySelector('img').alt;
+            lbImg.src = src;
+            lbImg.alt = alt;
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+    function closeLb() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        lbImg.src = '';
+    }
+    lbClose.addEventListener('click', closeLb);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeLb(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+})();
+</script>
+}

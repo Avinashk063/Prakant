@@ -1,0 +1,561 @@
+﻿@*
+    Views/Home/BecomeDistributor.cshtml
+    Prakant Electronics — Become a Distributor page
+    Green nature theme — matches Company.cshtml, Contact.cshtml & ManagementTeam.cshtml
+*@
+
+@{
+    ViewData["Title"] = "Become a Distributor — Prakant Electronics Pvt. Ltd.";
+    ViewData["MetaDescription"] = "Join Prakant Electronics' premium distributor network. Benefit from 35+ years of expertise, ISO-certified quality products, and a powerful distribution support system across India.";
+}
+
+@section Styles {
+<style>
+    /* ── Shared design tokens ── */
+    :root {
+        --green-deep:    #1a4731;
+        --green-mid:     #2d6a4f;
+        --green-bright:  #40916c;
+        --green-light:   #74c69d;
+        --green-pale:    #b7e4c7;
+        --green-mist:    #d8f3dc;
+        --accent-lime:   #95d44a;
+        --text-dark:     #0f2d1e;
+        --text-body:     #2c4a38;
+        --text-muted:    #5a7a68;
+        --text-dim:      #8aab96;
+        --glass-bg:      rgba(255,255,255,0.65);
+        --glass-border:  rgba(45,106,79,0.15);
+        --glass-hover:   rgba(255,255,255,0.85);
+        --shadow-leaf:   0 8px 40px rgba(26,71,49,0.12);
+        --shadow-card:   0 4px 24px rgba(26,71,49,0.08);
+        --radius-lg:     22px;
+        --radius-md:     14px;
+        --radius-sm:     8px;
+        --font-display:  'Playfair Display', serif;
+        --font-body:     'Plus Jakarta Sans', sans-serif;
+        --font-mono:     'Fira Code', monospace;
+        --max-w:         1240px;
+        --ease:          cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ── Hero Banner ── */
+    .dist-hero {
+        background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+        padding: 80px 32px 70px;
+        position: relative; overflow: hidden;
+    }
+    .dist-hero::before {
+        content: '🌿'; position: absolute; font-size: 260px;
+        right: -30px; top: -40px; opacity: 0.07;
+        transform: rotate(-15deg); pointer-events: none;
+    }
+    .dist-hero::after {
+        content: '🍃'; position: absolute; font-size: 180px;
+        left: -20px; bottom: -30px; opacity: 0.06;
+        transform: rotate(20deg); pointer-events: none;
+    }
+    .dist-hero-inner { max-width: var(--max-w); margin: 0 auto; position: relative; z-index: 1; }
+
+    .breadcrumb-trail {
+        display: flex; align-items: center; gap: 8px;
+        font-family: var(--font-mono); font-size: 12px;
+        color: var(--green-pale); margin-bottom: 20px; letter-spacing: 0.06em;
+    }
+    .breadcrumb-trail a { color: var(--accent-lime); text-decoration: none; transition: opacity 0.2s; }
+    .breadcrumb-trail a:hover { opacity: 0.8; }
+    .breadcrumb-sep { color: rgba(255,255,255,0.3); }
+
+    .dist-hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(36px, 5vw, 60px);
+        font-weight: 700; color: #fff;
+        line-height: 1.1; letter-spacing: -0.02em;
+    }
+    .dist-hero h1 span { color: var(--accent-lime); }
+    .dist-hero h1 em { color: #fff; font-style: italic; }
+    .dist-hero-sub {
+        font-size: 17px; color: var(--green-pale);
+        margin-top: 14px; max-width: 560px; line-height: 1.7;
+    }
+    .dist-hero-pills {
+        display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px;
+    }
+    .dist-pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(255,255,255,0.10);
+        border: 1px solid rgba(255,255,255,0.18);
+        border-radius: 100px; padding: 6px 16px 6px 10px;
+        font-family: var(--font-mono); font-size: 12px;
+        color: var(--green-pale); letter-spacing: 0.06em;
+    }
+    .dist-pill-dot {
+        width: 7px; height: 7px; border-radius: 50%;
+        background: var(--accent-lime); box-shadow: 0 0 8px var(--accent-lime); flex-shrink: 0;
+    }
+
+    /* ── Reveal ── */
+    .reveal {
+        opacity: 0; transform: translateY(24px);
+        transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.22s; }
+    .reveal-delay-3 { transition-delay: 0.32s; }
+
+    /* ── Section label ── */
+    .section-label {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: var(--font-mono); font-size: 11px;
+        letter-spacing: 0.25em; text-transform: uppercase;
+        color: var(--green-mid); margin-bottom: 14px;
+    }
+    .section-label::before {
+        content: ''; width: 28px; height: 2px;
+        background: linear-gradient(90deg, var(--green-bright), var(--accent-lime));
+        border-radius: 2px; flex-shrink: 0;
+    }
+
+    /* ════════════════════════════════════
+       INTRO SECTION
+    ════════════════════════════════════ */
+    .intro-section { padding: 80px 32px 60px; }
+    .intro-inner { max-width: var(--max-w); margin: 0 auto; }
+    .intro-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 10px;
+    }
+    .intro-text p {
+        font-size: 15.5px; line-height: 1.85; color: var(--text-muted); margin-bottom: 16px;
+    }
+    .intro-text p:last-child { margin-bottom: 0; }
+    .intro-text strong { color: var(--text-dark); }
+
+    /* Plans card */
+    .plans-card {
+        background: linear-gradient(160deg, rgba(255,255,255,0.80), var(--green-mist));
+        border: 1px solid var(--green-pale);
+        border-radius: var(--radius-lg);
+        padding: 36px 32px;
+        box-shadow: var(--shadow-card);
+        position: relative; overflow: hidden;
+    }
+    .plans-card::before {
+        content: '🌱'; position: absolute;
+        font-size: 100px; right: -10px; bottom: -10px;
+        opacity: 0.10; pointer-events: none;
+    }
+    .plans-card h3 {
+        font-family: var(--font-display); font-size: 22px;
+        font-weight: 700; color: var(--text-dark); margin-bottom: 18px;
+    }
+    .plans-card h3 span { color: var(--green-bright); }
+    .plans-list { display: flex; flex-direction: column; gap: 14px; list-style: none; }
+    .plans-list li {
+        display: flex; align-items: flex-start; gap: 12px;
+        font-size: 14.5px; line-height: 1.7; color: var(--text-muted);
+    }
+    .plans-list li::before {
+        content: '✓'; width: 22px; height: 22px; flex-shrink: 0;
+        background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+        color: #fff; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 11px; font-weight: 700; margin-top: 2px;
+    }
+
+    /* ════════════════════════════════════
+       BENEFITS STRIP
+    ════════════════════════════════════ */
+    .benefits-section { padding: 0 32px 72px; }
+    .benefits-inner { max-width: var(--max-w); margin: 0 auto; }
+    .benefits-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 8px;
+    }
+    .benefit-card {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border-radius: var(--radius-lg); padding: 32px 28px;
+        box-shadow: var(--shadow-card);
+        position: relative; overflow: hidden;
+        transition: transform 0.4s var(--ease), border-color 0.4s, box-shadow 0.4s;
+    }
+    .benefit-card::after {
+        content: ''; position: absolute;
+        bottom: 0; left: 0; right: 0; height: 3px;
+        background: linear-gradient(90deg, var(--green-mid), var(--accent-lime));
+        transform: scaleX(0); transform-origin: left;
+        transition: transform 0.4s var(--ease);
+    }
+    .benefit-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--green-light);
+        box-shadow: var(--shadow-leaf);
+    }
+    .benefit-card:hover::after { transform: scaleX(1); }
+    .benefit-icon {
+        width: 54px; height: 54px; flex-shrink: 0;
+        background: linear-gradient(135deg, var(--green-mist), var(--green-pale));
+        border: 1px solid var(--green-pale); border-radius: 14px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 24px; margin-bottom: 20px;
+        transition: transform 0.3s var(--ease);
+    }
+    .benefit-card:hover .benefit-icon { transform: scale(1.1) rotate(-5deg); }
+    .benefit-title {
+        font-family: var(--font-display); font-size: 18px;
+        font-weight: 700; color: var(--text-dark); margin-bottom: 10px;
+    }
+    .benefit-desc { font-size: 14px; line-height: 1.75; color: var(--text-muted); }
+
+    /* ════════════════════════════════════
+       APPLICATION FORM SECTION
+    ════════════════════════════════════ */
+    .form-section {
+        padding: 72px 32px 88px;
+        background: linear-gradient(160deg, #f2f7f2 0%, var(--green-mist) 100%);
+    }
+    .form-section-inner { max-width: var(--max-w); margin: 0 auto; }
+    .form-section-header { max-width: 600px; margin-bottom: 44px; }
+    .form-section-header h2 {
+        font-family: var(--font-display); font-size: clamp(26px, 3.5vw, 40px);
+        font-weight: 700; color: var(--text-dark);
+        line-height: 1.15; margin-bottom: 10px;
+    }
+    .form-section-header h2 span { color: var(--green-bright); }
+    .form-section-header p { font-size: 15.5px; color: var(--text-muted); line-height: 1.7; }
+
+    /* The form card */
+    .apply-form-card {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        border-radius: var(--radius-lg);
+        padding: 52px 48px;
+        box-shadow: var(--shadow-leaf);
+    }
+
+    /* Grid helpers */
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .form-row-1 { margin-bottom: 20px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-label {
+        font-family: var(--font-mono); font-size: 11px;
+        letter-spacing: 0.18em; text-transform: uppercase; color: var(--green-mid);
+    }
+    .form-label .req { color: var(--accent-lime); margin-left: 2px; }
+
+    .form-input, .form-textarea, .form-select {
+        width: 100%;
+        background: rgba(255,255,255,0.80);
+        border: 1.5px solid var(--glass-border);
+        border-radius: var(--radius-sm);
+        padding: 12px 16px;
+        font-family: var(--font-body); font-size: 14.5px;
+        color: var(--text-dark);
+        outline: none; -webkit-appearance: none;
+        transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-dim); }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+        border-color: var(--green-bright); background: #fff;
+        box-shadow: 0 0 0 4px rgba(64,145,108,0.12);
+    }
+    .form-textarea { resize: vertical; min-height: 120px; line-height: 1.65; }
+
+    /* Inline error */
+    .field-error { font-size: 12px; color: #c0392b; font-family: var(--font-mono); display: none; }
+    .form-group.has-error .form-input,
+    .form-group.has-error .form-textarea { border-color: #e57373; box-shadow: 0 0 0 3px rgba(229,115,115,0.12); }
+    .form-group.has-error .field-error { display: block; }
+
+    /* Submit row */
+    .form-submit-row {
+        display: flex; align-items: center; gap: 20px;
+        margin-top: 32px; padding-top: 28px;
+        border-top: 1px solid var(--glass-border);
+        flex-wrap: wrap;
+    }
+    .form-submit {
+        display: inline-flex; align-items: center; gap: 10px;
+        background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+        color: #fff; font-family: var(--font-body); font-size: 15px; font-weight: 600;
+        padding: 14px 36px; border: none; border-radius: 50px; cursor: pointer;
+        box-shadow: 0 6px 24px rgba(45,106,79,0.35);
+        transition: transform 0.25s var(--ease), box-shadow 0.25s; letter-spacing: 0.02em;
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(45,106,79,0.50); }
+    .form-submit:active { transform: translateY(0); }
+    .form-arrow { transition: transform 0.2s; }
+    .form-submit:hover .form-arrow { transform: translateX(4px); }
+    .form-note { font-size: 13px; color: var(--text-dim); font-family: var(--font-mono); }
+
+    /* Success panel */
+    .form-success {
+        display: none;
+        background: linear-gradient(135deg, var(--green-mist), rgba(116,198,157,0.15));
+        border: 1px solid var(--green-pale); border-radius: var(--radius-md);
+        padding: 32px; text-align: center; margin-top: 24px;
+    }
+    .form-success.visible { display: block; }
+    .form-success-icon { font-size: 40px; margin-bottom: 10px; }
+    .form-success h4 {
+        font-family: var(--font-display); font-size: 22px;
+        color: var(--green-deep); margin-bottom: 8px;
+    }
+    .form-success p { font-size: 15px; color: var(--text-muted); }
+
+    /* ── Responsive ── */
+    @@media (max-width: 1024px) {
+        .intro-grid { grid-template-columns: 1fr; }
+        .benefits-grid { grid-template-columns: 1fr 1fr; }
+        .apply-form-card { padding: 40px 32px; }
+    }
+    @@media (max-width: 768px) {
+        .dist-hero { padding: 70px 20px 56px; }
+        .intro-section { padding: 60px 20px 48px; }
+        .benefits-section { padding: 0 20px 56px; }
+        .form-section { padding: 56px 20px 72px; }
+        .form-row-2 { grid-template-columns: 1fr; gap: 16px; }
+        .apply-form-card { padding: 28px 20px; }
+        .benefits-grid { grid-template-columns: 1fr; }
+        .form-submit-row { flex-direction: column; align-items: flex-start; }
+    }
+</style>
+}
+
+@* ════════════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════════════ *@
+<section class="dist-hero">
+    <div class="dist-hero-inner">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+            <a href="@Url.Action("Index","Home")">Home</a>
+            <span class="breadcrumb-sep">›</span>
+            <span>Become a Distributor</span>
+        </nav>
+        <h1>Become <span>a</span> <em>Distributor</em></h1>
+        <p class="dist-hero-sub">
+            Grow your business by partnering with one of India's most trusted automotive and EV
+            parts manufacturers — backed by 35+ years of expertise and an ISO-certified supply chain.
+        </p>
+        <div class="dist-hero-pills">
+            <span class="dist-pill"><span class="dist-pill-dot"></span>35+ Years Experience</span>
+            <span class="dist-pill"><span class="dist-pill-dot"></span>28 Distribution Zones</span>
+            <span class="dist-pill"><span class="dist-pill-dot"></span>ISO 9001 · 14001 · 45001</span>
+        </div>
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════
+   INTRO — Who Should Apply
+════════════════════════════════════════════════════ *@
+<section class="intro-section">
+    <div class="intro-inner">
+        <p class="section-label reveal">Partnership Opportunity</p>
+        <h2 style="font-family:var(--font-display);font-size:clamp(26px,3.5vw,40px);font-weight:700;color:var(--text-dark);line-height:1.15;margin-bottom:32px;" class="reveal">
+            Why Partner <span style="color:var(--green-bright);">With Us?</span>
+        </h2>
+        <div class="intro-grid">
+            <div class="intro-text reveal">
+                <p>
+                    Grow your business and accelerate your success by joining the premium automotive spare
+                    parts manufacturer network in India. Our distributors reflect our philosophy — expertise,
+                    best products and guaranteed quality.
+                </p>
+                <p>
+                    Benefit from our experience of more than <strong>35 years</strong>, a powerful production
+                    management system, certifications to <strong>ISO 9001, ISO 14001 and ISO 45001</strong>,
+                    flexible response to your needs, and commitment to continuous and ethical growth.
+                </p>
+            </div>
+            <div class="plans-card reveal reveal-delay-1">
+                <h3>Plans for <span>Distributors</span></h3>
+                <ul class="plans-list">
+                    <li>We propose a distribution model that fits with your available resources and territory.</li>
+                    <li>If you are experienced, you will immediately appreciate the difference Prakant brings.</li>
+                    <li>If you are new to distribution, we will support you to become a smart and successful distributor.</li>
+                    <li>Access to our full product catalogue — automotive &amp; EV components across all categories.</li>
+                    <li>Dedicated account management and after-sales support from our Faridabad headquarters.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════
+   BENEFITS — 3 Cards
+════════════════════════════════════════════════════ *@
+<section class="benefits-section">
+    <div class="benefits-inner">
+        <div class="benefits-grid">
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">🏆</div>
+                <div class="benefit-title">Premium Brand Value</div>
+                <p class="benefit-desc">Carry a brand that is trusted by 100+ clients nationwide, including leading OEM vehicle manufacturers across India and global export markets.</p>
+            </div>
+            <div class="benefit-card reveal reveal-delay-1">
+                <div class="benefit-icon">🔧</div>
+                <div class="benefit-title">Full Product Support</div>
+                <p class="benefit-desc">Get complete access to our product line including horns, mirrors, speedometers, EV converters, relays, and 50+ more components with consistent quality.</p>
+            </div>
+            <div class="benefit-card reveal reveal-delay-2">
+                <div class="benefit-icon">📈</div>
+                <div class="benefit-title">Grow With Us</div>
+                <p class="benefit-desc">Tap into a growing EV and automotive market. We continuously add new products and technologies, ensuring your portfolio stays ahead of industry demand.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════
+   APPLICATION FORM
+════════════════════════════════════════════════════ *@
+<section class="form-section">
+    <div class="form-section-inner">
+        <div class="form-section-header reveal">
+            <p class="section-label">Apply Now</p>
+            <h2>Apply <span>Here</span></h2>
+            <p>Please fill the form below and we'll get in touch with you soon to discuss the next steps.</p>
+        </div>
+
+        <div class="apply-form-card reveal">
+            <form id="distForm" asp-action="BecomeDistributor" asp-controller="Home" method="post" novalidate>
+                @Html.AntiForgeryToken()
+
+                <div class="form-row-2">
+                    <div class="form-group" id="grp-name">
+                        <label class="form-label" for="distName">Name <span class="req">*</span></label>
+                        <input type="text" id="distName" name="Name" class="form-input" placeholder="Your full name" autocomplete="name" />
+                        <span class="field-error">Please enter your name.</span>
+                    </div>
+                    <div class="form-group" id="grp-email">
+                        <label class="form-label" for="distEmail">Email Address <span class="req">*</span></label>
+                        <input type="email" id="distEmail" name="Email" class="form-input" placeholder="you@company.com" autocomplete="email" />
+                        <span class="field-error">Please enter a valid email.</span>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group" id="grp-phone">
+                        <label class="form-label" for="distPhone">Phone <span class="req">*</span></label>
+                        <input type="tel" id="distPhone" name="Phone" class="form-input" placeholder="+91 XXXXX XXXXX" autocomplete="tel" />
+                        <span class="field-error">Please enter your phone number.</span>
+                    </div>
+                    <div class="form-group" id="grp-company">
+                        <label class="form-label" for="distCompany">Company <span class="req">*</span></label>
+                        <input type="text" id="distCompany" name="Company" class="form-input" placeholder="Your company or business name" autocomplete="organization" />
+                        <span class="field-error">Please enter your company name.</span>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group" id="grp-business">
+                        <label class="form-label" for="distBusiness">Current Line of Business <span class="req">*</span></label>
+                        <input type="text" id="distBusiness" name="CurrentLineOfBusiness" class="form-input" placeholder="e.g. Auto parts retail, Electronics" />
+                        <span class="field-error">Please describe your current business.</span>
+                    </div>
+                    <div class="form-group" id="grp-zone">
+                        <label class="form-label" for="distZone">Distribution Zone <span class="req">*</span></label>
+                        <input type="text" id="distZone" name="DistributionZone" class="form-input" placeholder="e.g. Delhi NCR, Maharashtra, South India" />
+                        <span class="field-error">Please enter your distribution zone.</span>
+                    </div>
+                </div>
+
+                <div class="form-row-1">
+                    <div class="form-group">
+                        <label class="form-label" for="distMessage">Message <span class="req">*</span></label>
+                        <textarea id="distMessage" name="Message" class="form-textarea" placeholder="Tell us about your business, experience and why you'd like to partner with Prakant…"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-submit-row">
+                    <button type="submit" class="form-submit">
+                        Submit Application <span class="form-arrow">→</span>
+                    </button>
+                    <span class="form-note">We respond within 2 business days.</span>
+                </div>
+            </form>
+
+            <div class="form-success" id="distSuccess">
+                <div class="form-success-icon">🌿</div>
+                <h4>Application Received!</h4>
+                <p>Thank you for your interest in becoming a Prakant distributor. Our team will review your application and reach out within 2 business days.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+(function () {
+    /* Scroll reveal */
+    var els = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+
+    /* Form validation */
+    var form = document.getElementById('distForm');
+    if (!form) return;
+
+    var rules = [
+        { id: 'distName',     grp: 'grp-name',     test: function(v){ return v.length >= 2; },              msg: '' },
+        { id: 'distEmail',    grp: 'grp-email',    test: function(v){ return /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/.test(v); }, msg: '' },
+        { id: 'distPhone',    grp: 'grp-phone',    test: function(v){ return v.length >= 7; },              msg: '' },
+        { id: 'distCompany',  grp: 'grp-company',  test: function(v){ return v.length >= 2; },              msg: '' },
+        { id: 'distBusiness', grp: 'grp-business', test: function(v){ return v.length >= 2; },              msg: '' },
+        { id: 'distZone',     grp: 'grp-zone',     test: function(v){ return v.length >= 2; },              msg: '' }
+    ];
+
+    /* Clear error on input */
+    rules.forEach(function (r) {
+        var el = document.getElementById(r.id);
+        if (el) el.addEventListener('input', function () {
+            document.getElementById(r.grp).classList.remove('has-error');
+        });
+    });
+
+    function validate() {
+        var ok = true;
+        rules.forEach(function (r) {
+            var el = document.getElementById(r.id);
+            var val = el ? el.value.trim() : '';
+            var pass = r.test(val);
+            document.getElementById(r.grp).classList.toggle('has-error', !pass);
+            if (!pass) ok = false;
+        });
+        return ok;
+    }
+
+    form.addEventListener('submit', function (e) {
+        if (!validate()) {
+            e.preventDefault();
+            var firstErr = form.querySelector('.has-error .form-input, .has-error .form-textarea');
+            if (firstErr) { firstErr.focus(); firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        }
+        /* On valid submit, the form POSTs to BecomeDistributor action.
+           Uncomment below to use AJAX instead: */
+        /*
+        e.preventDefault();
+        if (!validate()) return;
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        }).then(function(r){
+            if (r.ok) {
+                form.style.display = 'none';
+                document.getElementById('distSuccess').classList.add('visible');
+                document.getElementById('distSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+        */
+    });
+})();
+</script>
+}

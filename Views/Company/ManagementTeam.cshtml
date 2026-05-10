@@ -1,0 +1,558 @@
+﻿@*
+    Views/Home/ManagementTeam.cshtml
+    Prakant Electronics — Management Team / Our Team page
+    Green nature theme — matches Company.cshtml & Contact.cshtml
+*@
+
+@{
+    ViewData["Title"] = "Our Team — Management | Prakant Electronics Pvt. Ltd.";
+    ViewData["MetaDescription"] = "Meet the leadership team behind Prakant Electronics — the people driving innovation, quality and growth in automotive and EV parts manufacturing since 1977.";
+}
+
+@section Styles {
+<style>
+    /* ── Shared design tokens ── */
+    :root {
+        --green-deep:    #1a4731;
+        --green-mid:     #2d6a4f;
+        --green-bright:  #40916c;
+        --green-light:   #74c69d;
+        --green-pale:    #b7e4c7;
+        --green-mist:    #d8f3dc;
+        --accent-lime:   #95d44a;
+        --text-dark:     #0f2d1e;
+        --text-body:     #2c4a38;
+        --text-muted:    #5a7a68;
+        --text-dim:      #8aab96;
+        --glass-bg:      rgba(255,255,255,0.65);
+        --glass-border:  rgba(45,106,79,0.15);
+        --glass-hover:   rgba(255,255,255,0.85);
+        --shadow-leaf:   0 8px 40px rgba(26,71,49,0.12);
+        --shadow-card:   0 4px 24px rgba(26,71,49,0.08);
+        --radius-lg:     22px;
+        --radius-md:     14px;
+        --radius-sm:     8px;
+        --font-display:  'Playfair Display', serif;
+        --font-body:     'Plus Jakarta Sans', sans-serif;
+        --font-mono:     'Fira Code', monospace;
+        --max-w:         1240px;
+        --ease:          cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ── Hero Banner ── */
+    .team-hero {
+        background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+        padding: 80px 32px 70px;
+        position: relative;
+        overflow: hidden;
+    }
+    .team-hero::before {
+        content: '🌿';
+        position: absolute; font-size: 260px;
+        right: -30px; top: -40px;
+        opacity: 0.07; transform: rotate(-15deg);
+        pointer-events: none;
+    }
+    .team-hero::after {
+        content: '🍃';
+        position: absolute; font-size: 180px;
+        left: -20px; bottom: -30px;
+        opacity: 0.06; transform: rotate(20deg);
+        pointer-events: none;
+    }
+    .team-hero-inner {
+        max-width: var(--max-w); margin: 0 auto;
+        position: relative; z-index: 1;
+    }
+    .breadcrumb-trail {
+        display: flex; align-items: center; gap: 8px;
+        font-family: var(--font-mono); font-size: 12px;
+        color: var(--green-pale); margin-bottom: 20px;
+        letter-spacing: 0.06em;
+    }
+    .breadcrumb-trail a { color: var(--accent-lime); text-decoration: none; transition: opacity 0.2s; }
+    .breadcrumb-trail a:hover { opacity: 0.8; }
+    .breadcrumb-sep { color: rgba(255,255,255,0.3); }
+    .team-hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(36px, 5vw, 60px);
+        font-weight: 700; color: #fff;
+        line-height: 1.1; letter-spacing: -0.02em;
+    }
+    .team-hero h1 span { color: var(--accent-lime); font-style: italic; }
+    .team-hero-sub {
+        font-size: 17px; color: var(--green-pale);
+        margin-top: 14px; max-width: 540px; line-height: 1.7;
+    }
+
+    /* ── Stat pills in hero ── */
+    .team-hero-pills {
+        display: flex; flex-wrap: wrap; gap: 12px;
+        margin-top: 32px;
+    }
+    .team-pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(255,255,255,0.10);
+        border: 1px solid rgba(255,255,255,0.18);
+        border-radius: 100px;
+        padding: 7px 16px;
+        font-family: var(--font-mono); font-size: 12px;
+        color: var(--green-pale); letter-spacing: 0.06em;
+    }
+    .team-pill-dot {
+        width: 7px; height: 7px; border-radius: 50%;
+        background: var(--accent-lime);
+        box-shadow: 0 0 8px var(--accent-lime);
+        flex-shrink: 0;
+    }
+
+    /* ── Reveal animation ── */
+    .reveal {
+        opacity: 0; transform: translateY(24px);
+        transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.22s; }
+    .reveal-delay-3 { transition-delay: 0.32s; }
+
+    /* ── Section label ── */
+    .section-label {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: var(--font-mono); font-size: 11px;
+        letter-spacing: 0.25em; text-transform: uppercase;
+        color: var(--green-mid); margin-bottom: 14px;
+    }
+    .section-label::before {
+        content: '';
+        width: 28px; height: 2px;
+        background: linear-gradient(90deg, var(--green-bright), var(--accent-lime));
+        border-radius: 2px; flex-shrink: 0;
+    }
+
+    /* ════════════════════════════════════
+       CHAIRMAN FEATURE SECTION
+    ════════════════════════════════════ */
+    .chairman-section {
+        padding: 88px 32px;
+        position: relative;
+    }
+    .chairman-inner {
+        max-width: var(--max-w); margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 64px;
+        align-items: start;
+    }
+
+    /* Message column */
+    .chairman-message h2 {
+        font-family: var(--font-display);
+        font-size: clamp(26px, 3.5vw, 40px);
+        font-weight: 700; color: var(--text-dark);
+        line-height: 1.15; margin-bottom: 24px;
+    }
+    .chairman-message h2 span { color: var(--green-bright); }
+
+    .chairman-quote-mark {
+        font-size: 72px; line-height: 0.7;
+        color: var(--green-bright); opacity: 0.2;
+        font-family: Georgia, serif;
+        margin-bottom: 12px;
+        display: block;
+    }
+    .chairman-message p {
+        font-size: 15.5px; line-height: 1.85;
+        color: var(--text-muted); margin-bottom: 18px;
+    }
+    .chairman-message p:last-child { margin-bottom: 0; }
+
+    /* Signature strip */
+    .chairman-sig {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid var(--glass-border);
+        display: flex; align-items: center; gap: 16px;
+    }
+    .chairman-sig-bar {
+        width: 4px; height: 48px;
+        background: linear-gradient(180deg, var(--green-mid), var(--accent-lime));
+        border-radius: 4px;
+        flex-shrink: 0;
+    }
+    .chairman-sig-name {
+        font-family: var(--font-display);
+        font-size: 18px; font-weight: 700;
+        color: var(--text-dark);
+    }
+    .chairman-sig-role {
+        font-size: 13px; color: var(--text-muted);
+        font-family: var(--font-mono); letter-spacing: 0.06em;
+        margin-top: 3px;
+    }
+
+    /* Profile column */
+    .chairman-profile {
+        position: sticky;
+        top: 100px;
+    }
+    .chairman-photo-wrap {
+        position: relative;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(26,71,49,0.18);
+        border: 1px solid var(--glass-border);
+    }
+    /* decorative green ring behind photo */
+    .chairman-photo-wrap::before {
+        content: '';
+        position: absolute;
+        inset: -6px;
+        border-radius: calc(var(--radius-lg) + 6px);
+        background: linear-gradient(135deg, var(--green-pale), var(--green-mist));
+        z-index: -1;
+    }
+    .chairman-photo-wrap img {
+        width: 100%; display: block;
+        object-fit: cover;
+        filter: saturate(0.92);
+        transition: filter 0.5s, transform 0.5s var(--ease);
+    }
+    .chairman-photo-wrap:hover img {
+        filter: saturate(1.1);
+        transform: scale(1.03);
+    }
+    /* Overlay badge on photo */
+    .chairman-photo-badge {
+        position: absolute;
+        bottom: 20px; left: 50%; transform: translateX(-50%);
+        background: rgba(26,71,49,0.88);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(116,198,157,0.25);
+        border-radius: 12px;
+        padding: 12px 20px;
+        text-align: center;
+        white-space: nowrap;
+    }
+    .chairman-photo-badge-name {
+        font-family: var(--font-display);
+        font-size: 15px; font-weight: 700;
+        color: #fff;
+    }
+    .chairman-photo-badge-role {
+        font-size: 11px; color: var(--green-pale);
+        font-family: var(--font-mono); letter-spacing: 0.08em;
+        margin-top: 3px;
+    }
+    /* Social link under photo */
+    .chairman-social {
+        margin-top: 20px;
+        display: flex; justify-content: center; gap: 10px;
+    }
+    .chairman-social-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 50px;
+        padding: 9px 18px;
+        font-size: 13px; font-weight: 600;
+        color: var(--text-body);
+        text-decoration: none;
+        transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+    }
+    .chairman-social-btn:hover {
+        background: var(--green-mist);
+        border-color: var(--green-bright);
+        color: var(--green-deep);
+        transform: translateY(-2px);
+    }
+    .chairman-social-btn .fb-icon {
+        width: 24px; height: 24px;
+        background: #1877f2;
+        border-radius: 6px;
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 12px; font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    /* ════════════════════════════════════
+       VALUES STRIP (decorative section break)
+    ════════════════════════════════════ */
+    .values-strip {
+        background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+        padding: 56px 32px;
+        position: relative;
+        overflow: hidden;
+    }
+    .values-strip::before {
+        content: '🌱';
+        position: absolute; font-size: 200px;
+        right: -10px; top: -30px;
+        opacity: 0.06; transform: rotate(-10deg);
+        pointer-events: none;
+    }
+    .values-strip-inner {
+        max-width: var(--max-w); margin: 0 auto;
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+    }
+    .value-item {
+        padding: 32px 28px;
+        border-right: 1px solid rgba(255,255,255,0.08);
+        transition: background 0.3s;
+        border-radius: 4px;
+    }
+    .value-item:last-child { border-right: none; }
+    .value-item:hover { background: rgba(255,255,255,0.05); }
+    .value-num {
+        font-family: var(--font-display);
+        font-size: 42px; font-weight: 700;
+        color: var(--accent-lime);
+        line-height: 1; margin-bottom: 6px;
+    }
+    .value-title {
+        font-size: 15px; font-weight: 600;
+        color: #fff; margin-bottom: 8px;
+    }
+    .value-desc {
+        font-size: 13.5px; color: var(--green-pale);
+        line-height: 1.7;
+    }
+
+    /* ════════════════════════════════════
+       JOIN THE TEAM CTA
+    ════════════════════════════════════ */
+    .cta-section {
+        padding: 88px 32px;
+        background: linear-gradient(160deg, #f2f7f2 0%, var(--green-mist) 100%);
+    }
+    .cta-inner {
+        max-width: var(--max-w); margin: 0 auto;
+        display: grid; grid-template-columns: 1fr auto;
+        gap: 48px; align-items: center;
+    }
+    .cta-text h2 {
+        font-family: var(--font-display);
+        font-size: clamp(24px, 3vw, 36px);
+        font-weight: 700; color: var(--text-dark);
+        line-height: 1.2; margin-bottom: 12px;
+    }
+    .cta-text h2 span { color: var(--green-bright); }
+    .cta-text p {
+        font-size: 15.5px; color: var(--text-muted);
+        line-height: 1.75; max-width: 540px;
+    }
+    .cta-btns {
+        display: flex; gap: 14px; flex-wrap: wrap;
+        flex-shrink: 0;
+    }
+    .btn-primary {
+        display: inline-flex; align-items: center; gap: 10px;
+        background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+        color: #fff; font-size: 15px; font-weight: 600;
+        padding: 14px 28px; border-radius: 50px;
+        box-shadow: 0 6px 24px rgba(45,106,79,0.30);
+        text-decoration: none;
+        transition: transform 0.25s var(--ease), box-shadow 0.25s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(45,106,79,0.45); }
+    .btn-outline {
+        display: inline-flex; align-items: center; gap: 10px;
+        background: var(--glass-bg);
+        border: 1.5px solid var(--glass-border);
+        color: var(--green-deep); font-size: 15px; font-weight: 500;
+        padding: 13px 28px; border-radius: 50px;
+        text-decoration: none;
+        transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+    }
+    .btn-outline:hover { background: var(--green-mist); border-color: var(--green-bright); transform: translateY(-2px); }
+    .btn-arrow { transition: transform 0.2s; }
+    .btn-primary:hover .btn-arrow, .btn-outline:hover .btn-arrow { transform: translateX(4px); }
+
+    /* ── Responsive ── */
+    @@media (max-width: 1024px) {
+        .chairman-inner { grid-template-columns: 1fr; }
+        .chairman-profile { position: static; max-width: 420px; margin: 0 auto; }
+        .values-strip-inner { grid-template-columns: 1fr; }
+        .value-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .value-item:last-child { border-bottom: none; }
+        .cta-inner { grid-template-columns: 1fr; }
+        .cta-btns { justify-content: flex-start; }
+    }
+    @@media (max-width: 768px) {
+        .chairman-section { padding: 60px 20px; }
+        .values-strip { padding: 48px 20px; }
+        .cta-section { padding: 60px 20px; }
+        .team-hero { padding: 70px 20px 56px; }
+        .team-hero-pills { gap: 8px; }
+    }
+</style>
+}
+
+@* ════════════════════════════════════════════════════
+   HERO BANNER
+════════════════════════════════════════════════════ *@
+<section class="team-hero">
+    <div class="team-hero-inner">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+            <a href="@Url.Action("Index","Home")">Home</a>
+            <span class="breadcrumb-sep">›</span>
+            <a href="@Url.Action("Company","Home")">Company</a>
+            <span class="breadcrumb-sep">›</span>
+            <span>Management Team</span>
+        </nav>
+        <h1><span>Our</span> Team</h1>
+        <p class="team-hero-sub">
+            The people behind Prakant's legacy — committed to quality, innovation and building
+            lasting relationships with every client we serve.
+        </p>
+        <div class="team-hero-pills">
+            <span class="team-pill"><span class="team-pill-dot"></span>Est. 1977</span>
+            <span class="team-pill"><span class="team-pill-dot"></span>35+ Years of Leadership</span>
+            <span class="team-pill"><span class="team-pill-dot"></span>ISO 9001 Certified</span>
+        </div>
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════
+   CHAIRMAN SECTION
+════════════════════════════════════════════════════ *@
+<section class="chairman-section">
+    <div class="chairman-inner">
+
+        @* ── LEFT: Chairman's Message ── *@
+        <div class="chairman-message reveal">
+            <p class="section-label">Leadership</p>
+            <h2>Chairman's <span>Message</span></h2>
+
+            <span class="chairman-quote-mark">"</span>
+
+            <p>
+                One of the underlying keys to success in the automotive parts manufacturing industry is
+                earning the confidence, respect, and trust of the customers. Regardless of the brand name
+                we use in a given market or the subsidiary at which we are employed, we all must share the
+                same high standards. At Prakant Electronics Pvt. Ltd., our constituents range from customers,
+                to investors, to community leaders, to our fellow employees.
+            </p>
+            <p>
+                As our company grows and evolves its operations, it is crucial that we continue to promote a
+                favorable and lasting impression of Prakant in the minds of everyone with whom we interact.
+                With this goal in mind, a group of Company employees worked together to develop the Prakant
+                Code of Conduct. It has been in place since the early 1980s and has been updated periodically.
+                The Company has also implemented a Code of Ethics for Senior Management which provides
+                fundamental principles to which all senior management must adhere.
+            </p>
+            <p>
+                We have formed a team at Prakant Electronics Pvt. Ltd. that is the best in industry, and your
+                continued commitment to the highest ethical standards and professionalism will make us an even
+                stronger organization in the years ahead.
+            </p>
+            <p>
+                A lot has been planned and a lot of it executed — we are a very subtle organization and we like
+                to create examples from our work. We are more practical than any industry providing our scope
+                of services. We continue to expand, add new partners, and improve our R&amp;D, Production,
+                Distribution and Customer services.
+            </p>
+            <p>
+                Finally, I would like to thank you for visiting our website. I hope the website has been able
+                to profile our company and I hope our products and services may be of your interest. I
+                personally assure you of our best services at all times.
+            </p>
+
+            <div class="chairman-sig">
+                <div class="chairman-sig-bar"></div>
+                <div>
+                    <div class="chairman-sig-name">Dr. Paras Nath Dubey</div>
+                    <div class="chairman-sig-role">Founder &amp; Chairman — Prakant Electronics Pvt. Ltd.</div>
+                </div>
+            </div>
+        </div>
+
+        @* ── RIGHT: Profile Card ── *@
+        <div class="chairman-profile reveal reveal-delay-1">
+            <div class="chairman-photo-wrap">
+                <img
+                    src="https://prakant.com/wp-content/uploads/2020/12/P-N-Dubey-Chairman.png"
+                    alt="Dr. P N Dubey — Founder & Chairman, Prakant Electronics"
+                    loading="eager"
+                />
+                <div class="chairman-photo-badge">
+                    <div class="chairman-photo-badge-name">Dr. Paras Nath Dubey</div>
+                    <div class="chairman-photo-badge-role">Founder &amp; Chairman</div>
+                </div>
+            </div>
+
+            <div class="chairman-social">
+                <a href="https://www.facebook.com/parasnath.dubey?fref=ts"
+                   class="chairman-social-btn"
+                   target="_blank" rel="noopener noreferrer">
+                    <span class="fb-icon">f</span>
+                    Connect on Facebook
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════
+   VALUES / STATS STRIP
+════════════════════════════════════════════════════ *@
+<section class="values-strip">
+    <div class="values-strip-inner reveal">
+        <div class="value-item">
+            <div class="value-num">1977</div>
+            <div class="value-title">Founded by Dr. P.N. Dubey</div>
+            <div class="value-desc">Built on a vision of quality, trust and continuous innovation in India's automotive industry.</div>
+        </div>
+        <div class="value-item">
+            <div class="value-num">100<span style="font-size:28px;color:var(--green-light)">+</span></div>
+            <div class="value-title">Clients Served Nationwide</div>
+            <div class="value-desc">Trusted OEM supplier to the best vehicle manufacturers across India and international markets.</div>
+        </div>
+        <div class="value-item">
+            <div class="value-num">28</div>
+            <div class="value-title">Distribution Zones</div>
+            <div class="value-desc">A nationwide network that ensures timely delivery and strong after-sales support across every region.</div>
+        </div>
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════
+   JOIN THE TEAM CTA
+════════════════════════════════════════════════════ *@
+<section class="cta-section">
+    <div class="cta-inner reveal">
+        <div class="cta-text">
+            <p class="section-label">Careers</p>
+            <h2>Want to Join Our <span>Team?</span></h2>
+            <p>
+                We are always looking for passionate, skilled and driven individuals who share our
+                commitment to quality and innovation. Explore open positions at Prakant or get in touch
+                to introduce yourself.
+            </p>
+        </div>
+        <div class="cta-btns">
+            <a href="@Url.Action("Careers","Home")" class="btn-primary">
+                View Openings <span class="btn-arrow">→</span>
+            </a>
+            <a href="@Url.Action("Contact","Company")" class="btn-outline">
+                Contact Us <span class="btn-arrow">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+(function () {
+    var els = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+}

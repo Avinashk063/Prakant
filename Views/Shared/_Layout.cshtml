@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Prakant Electronics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@@500;600;700&family=Plus+Jakarta+Sans:wght@@300;400;500;600&family=Fira+Code:wght@@300;400&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">
+                <div class="nav-logo-mark">P</div>
+                <div class="nav-logo-text">
+                    <span class="nav-logo-name">Prakant</span>
+                    <span class="nav-logo-sub">Electronics Pvt. Ltd.</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li class="active"><a href="/">Home</a></li>
+                <li class="dropdown">
+                    <a href="/Company/About">Company</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/Company/About">About</a></li>
+                        <li><a href="/Company/ManagementTeam">Management Team</a></li>
+                        <li><a href="/Company/Clients">Clients</a></li>
+                        <li><a href="/Company/Exports">Exports</a></li>
+                        <li><a href="/Company/Careers">Careers</a></li>
+                    </ul>
+                </li>
+                <li><a href="/Home/Products">Products</a></li>
+                <li><a href="/Home/Blog">Blog</a></li>
+                <li><a href="/Contact/Contact">Contact Us</a></li>
+                <li><a href="/Contact/Distributor" class="nav-cta">Become a Distributor</a></li>
+            </ul>
+            <div class="nav-mobile-btn" id="mobileBtn"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="nav-logo">
+                    <div class="footer-logo-mark">P</div>
+                    <div class="nav-logo-text">
+                        <span class="footer-logo-name">Prakant</span>
+                        <span class="footer-logo-sub">Electronics Pvt. Ltd.</span>
+                    </div>
+                </div>
+                <p class="footer-brand-desc">Today's Question, Tomorrow's Innovation! Delivering high-performance automotive and EV components since 1989 with global quality standards.</p>
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/company/prakantelectronics/" class="footer-social" target="_blank">in</a>
+                    <a href="https://www.facebook.com/prakantelectronics" class="footer-social" target="_blank">f</a>
+                    <a href="https://www.instagram.com/explore/locations/640274886025544/prakant-electronics-pvt-ltd/" class="footer-social" target="_blank">ig</a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-col-title">Company</div>
+                <ul class="footer-links">
+                    <li><a href="/Home/About">About Us</a></li>
+                    <li><a href="/Home/Management">Management Team</a></li>
+                    <li><a href="/Home/Clients">Clients</a></li>
+                    <li><a href="/Home/Exports">Exports</a></li>
+                    <li><a href="/Home/Careers">Careers</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Quick Links</div>
+                <ul class="footer-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/Home/Products">Products</a></li>
+                    <li><a href="/Home/Blog">Blog</a></li>
+                    <li><a href="/Contact/Contact">Contact Us</a></li>
+                    <li><a href="/Contact/Distributor">Become a Distributor</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Connect With Us</div>
+                <div class="footer-contact-item">
+                    <div class="footer-contact-icon">📍</div>
+                    <div class="footer-contact-text">5B, SMIE, 20/2, Mathura Road,<br>Faridabad – 121006, India</div>
+                </div>
+                <div class="footer-contact-item">
+                    <div class="footer-contact-icon">📞</div>
+                    <div class="footer-contact-text"><a href="tel:+918010833035">+91 8010833035</a></div>
+                </div>
+                <div class="footer-contact-item">
+                    <div class="footer-contact-icon">✉</div>
+                    <div class="footer-contact-text"><a href="mailto:info@@prakant.com">info@@prakant.com</a></div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span class="footer-copy">© 2025 Prakant Electronics Private Limited. All rights reserved.</span>
+            <span class="footer-tagline">Today's Question, Tomorrow's Innovation!</span>
+        </div>
+    </footer>
+
+    <div id="scroll-top" title="Back to top">↑</div>
+
+    <script>
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 30));
+
+        // Scroll top button
+        const scrollBtn = document.getElementById('scroll-top');
+        window.addEventListener('scroll', () => scrollBtn.classList.toggle('visible', window.scrollY > 500));
+        scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+        }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // Animated counters
+        function animateCounter(el, target) {
+            const isPlus = target.includes('+');
+            const num = parseInt(target);
+            let current = 0;
+            const step = Math.ceil(num / 40);
+            const timer = setInterval(() => {
+                current = Math.min(current + step, num);
+                el.querySelector('.stat-num').innerHTML = current + (isPlus ? '<span class="accent">+</span>' : '');
+                if (current >= num) clearInterval(timer);
+            }, 40);
+        }
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    const values = ['100+', '35+', '50+', '25+'];
+                    e.target.querySelectorAll('.stat-item').forEach((item, i) => setTimeout(() => animateCounter(item, values[i]), i * 130));
+                    statObserver.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        const statsInner = document.querySelector('.stats-inner');
+        if (statsInner) statObserver.observe(statsInner);
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,561 @@
+﻿@*
+    Views/Home/Careers.cshtml
+    Prakant Electronics — Careers page
+    Green nature theme — matching the Company & Contact design pattern
+*@
+
+@{
+    ViewData["Title"] = "Careers — Prakant Electronics Pvt. Ltd.";
+    ViewData["MetaDescription"] = "Work with us. We are on the lookout for dynamic professionals who will drive Prakant Electronics forward. Apply today and be a part of our highly motivated team.";
+}
+
+@section Styles {
+<style>
+    /* ── Shared design tokens ── */
+    :root {
+        --green-deep:    #1a4731;
+        --green-mid:     #2d6a4f;
+        --green-bright:  #40916c;
+        --green-light:   #74c69d;
+        --green-pale:    #b7e4c7;
+        --green-mist:    #d8f3dc;
+        --accent-lime:   #95d44a;
+        --text-dark:     #0f2d1e;
+        --text-body:     #2c4a38;
+        --text-muted:    #5a7a68;
+        --text-dim:      #8aab96;
+        --glass-bg:      rgba(255,255,255,0.65);
+        --glass-border:  rgba(45,106,79,0.15);
+        --glass-hover:   rgba(255,255,255,0.85);
+        --shadow-leaf:   0 8px 40px rgba(26,71,49,0.12);
+        --shadow-card:   0 4px 24px rgba(26,71,49,0.08);
+        --radius-lg:     22px;
+        --radius-md:     14px;
+        --radius-sm:     8px;
+        --font-display:  'Playfair Display', serif;
+        --font-body:     'Plus Jakarta Sans', sans-serif;
+        --font-mono:     'Fira Code', monospace;
+        --max-w:         1240px;
+        --ease:          cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ── Hero Banner ── */
+    .careers-hero {
+        background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+        padding: 80px 32px 70px;
+        position: relative;
+        overflow: hidden;
+    }
+    .careers-hero::before {
+        content: '🌿';
+        position: absolute; font-size: 260px;
+        right: -30px; top: -40px;
+        opacity: 0.07; transform: rotate(-15deg);
+        pointer-events: none;
+    }
+    .careers-hero::after {
+        content: '🍃';
+        position: absolute; font-size: 180px;
+        left: -20px; bottom: -30px;
+        opacity: 0.06; transform: rotate(20deg);
+        pointer-events: none;
+    }
+    .careers-hero-inner {
+        max-width: var(--max-w); margin: 0 auto;
+        position: relative;
+        z-index: 1;
+    }
+    .breadcrumb-trail {
+        display: flex; align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono); font-size: 12px;
+        color: var(--green-pale); margin-bottom: 20px;
+        letter-spacing: 0.06em;
+    }
+    .breadcrumb-trail a { color: var(--accent-lime); text-decoration: none; transition: opacity 0.2s; }
+    .breadcrumb-trail a:hover { opacity: 0.8; }
+    .breadcrumb-sep { color: rgba(255,255,255,0.3); }
+    
+    .careers-hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(36px, 5vw, 60px);
+        font-weight: 700; color: #fff;
+        line-height: 1.1; letter-spacing: -0.02em;
+    }
+    .careers-hero h1 span { color: var(--accent-lime); font-style: italic; }
+    
+    .careers-hero-sub {
+        font-size: 17px; color: var(--green-pale);
+        margin-top: 14px;
+        max-width: 600px; line-height: 1.7;
+    }
+
+    /* ── Reveal animation ── */
+    .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+
+    /* ── Section layout ── */
+    .careers-section { padding: 80px 32px; position: relative; }
+    .careers-inner {
+        max-width: var(--max-w); margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 52px;
+        align-items: start;
+    }
+
+    /* ════════════════════════════════════
+       LEFT — Culture & Values Cards
+    ════════════════════════════════════ */
+    .info-col h2 {
+        font-family: var(--font-display);
+        font-size: clamp(24px, 3vw, 34px);
+        font-weight: 700; color: var(--text-dark);
+        margin-bottom: 8px; line-height: 1.2;
+    }
+    .info-col h2 span { color: var(--green-bright); }
+    .info-tagline {
+        font-size: 15px; color: var(--text-muted);
+        line-height: 1.7;
+        margin-bottom: 32px;
+        max-width: 400px;
+    }
+    .info-cards { display: flex; flex-direction: column; gap: 16px; }
+    .info-card {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-radius: var(--radius-md);
+        padding: 20px 22px;
+        display: flex; align-items: flex-start; gap: 16px;
+        box-shadow: var(--shadow-card);
+        transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s, background 0.35s;
+        position: relative; overflow: hidden;
+    }
+    .info-card::after {
+        content: '';
+        position: absolute; left: 0;
+        top: 0; bottom: 0;
+        width: 3px;
+        background: linear-gradient(180deg, var(--green-mid), var(--accent-lime));
+        transform: scaleY(0); transform-origin: top;
+        transition: transform 0.35s var(--ease);
+        border-radius: 3px 0 0 3px;
+    }
+    .info-card:hover {
+        transform: translateX(5px);
+        border-color: var(--green-light);
+        background: var(--glass-hover);
+        box-shadow: var(--shadow-leaf);
+    }
+    .info-card:hover::after { transform: scaleY(1); }
+    
+    .info-icon {
+        width: 46px; height: 46px; flex-shrink: 0;
+        background: linear-gradient(135deg, var(--green-mist), var(--green-pale));
+        border: 1px solid var(--green-pale);
+        border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 20px;
+        transition: background 0.3s, transform 0.3s var(--ease);
+    }
+    .info-card:hover .info-icon {
+        background: linear-gradient(135deg, var(--green-pale), var(--green-light));
+        transform: scale(1.08) rotate(-4deg);
+    }
+    .info-content { flex: 1; }
+    .info-label {
+        font-family: var(--font-mono); font-size: 10.5px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--green-bright); margin-bottom: 4px;
+    }
+    .info-value {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-dark); line-height: 1.5;
+    }
+    .info-value .info-sub {
+        display: block; font-size: 13.5px;
+        font-weight: 400;
+        color: var(--text-muted);
+        margin-top: 4px;
+        line-height: 1.5;
+    }
+
+    /* ════════════════════════════════════
+       RIGHT — Application Form
+    ════════════════════════════════════ */
+    .form-card {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-radius: var(--radius-lg);
+        padding: 44px 40px;
+        box-shadow: var(--shadow-leaf);
+    }
+    .form-title {
+        font-family: var(--font-display);
+        font-size: 26px; font-weight: 700;
+        color: var(--text-dark); margin-bottom: 6px;
+    }
+    .form-subtitle {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 28px; line-height: 1.6;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-row.single { grid-template-columns: 1fr; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-label {
+        font-family: var(--font-mono); font-size: 11px;
+        letter-spacing: 0.15em; text-transform: uppercase;
+        color: var(--green-mid);
+    }
+    .form-label .req { color: var(--accent-lime); margin-left: 2px; }
+    
+    .form-input, .form-textarea, .form-select {
+        width: 100%;
+        background: rgba(255,255,255,0.75);
+        border: 1.5px solid var(--glass-border);
+        border-radius: var(--radius-sm);
+        padding: 12px 16px;
+        font-family: var(--font-body); font-size: 14.5px;
+        color: var(--text-dark);
+        transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+        outline: none;
+        -webkit-appearance: none;
+    }
+    .form-select {
+        cursor: pointer;
+        background-image: url('data:image/svg+xml;utf8,<svg fill="%232d6a4f" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 40px;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-dim); }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+        border-color: var(--green-bright);
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(64,145,108,0.12);
+    }
+    .form-textarea {
+        resize: vertical;
+        min-height: 120px; line-height: 1.65;
+    }
+    
+    .form-submit {
+        display: inline-flex;
+        align-items: center; gap: 10px;
+        background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+        color: #fff;
+        font-family: var(--font-body); font-size: 15px; font-weight: 600;
+        padding: 14px 32px;
+        border: none; border-radius: 50px; cursor: pointer;
+        box-shadow: 0 6px 24px rgba(45,106,79,0.35);
+        transition: transform 0.25s var(--ease), box-shadow 0.25s;
+        letter-spacing: 0.02em;
+        margin-top: 8px;
+    }
+    .form-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 36px rgba(45,106,79,0.50);
+    }
+    .form-submit:active { transform: translateY(0); }
+    .form-submit-arrow { transition: transform 0.2s; }
+    .form-submit:hover .form-submit-arrow { transform: translateX(4px); }
+
+    /* Validation feedback */
+    .field-error {
+        font-size: 12px;
+        color: #c0392b;
+        font-family: var(--font-mono); display: none;
+    }
+    .form-group.has-error .form-input,
+    .form-group.has-error .form-select,
+    .form-group.has-error .form-textarea {
+        border-color: #e57373;
+        box-shadow: 0 0 0 3px rgba(229,115,115,0.12);
+    }
+    .form-group.has-error .field-error { display: block; }
+
+    /* Success message */
+    .form-success {
+        display: none;
+        background: linear-gradient(135deg, var(--green-mist), rgba(116,198,157,0.15));
+        border: 1px solid var(--green-pale);
+        border-radius: var(--radius-md);
+        padding: 20px 24px;
+        text-align: center;
+        margin-top: 16px;
+    }
+    .form-success.visible { display: block; }
+    .form-success-icon { font-size: 32px; margin-bottom: 8px; }
+    .form-success h4 {
+        font-family: var(--font-display); font-size: 18px;
+        color: var(--green-deep);
+        margin-bottom: 6px;
+    }
+    .form-success p { font-size: 14px; color: var(--text-muted); }
+
+    /* ── Responsive ── */
+    @@media (max-width: 1024px) {
+        .careers-inner { grid-template-columns: 1fr; }
+        .form-card { padding: 36px 28px; }
+    }
+    @@media (max-width: 768px) {
+        .careers-section { padding: 60px 20px; }
+        .form-row { grid-template-columns: 1fr; }
+        .form-card { padding: 28px 20px; }
+    }
+    @@media (max-width: 480px) {
+        .careers-hero { padding: 70px 20px 56px; }
+    }
+</style>
+}
+
+@* ════════════════════════════════════════════════════
+   HERO BANNER
+════════════════════════════════════════════════════ *@
+<section class="careers-hero">
+    <div class="careers-hero-inner">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+            <a href="@Url.Action("Index", "Home")">Home</a>
+            <span class="breadcrumb-sep">›</span>
+            <span>Careers</span>
+        </nav>
+        <h1><span>Work</span> with Us</h1>
+        <p class="careers-hero-sub">
+            We are committed to understanding customer needs and providing solutions. Our success is the 
+            consequence of our highly motivated and talented team.
+        </p>
+    </div>
+</section>
+
+@* ════════════════════════════════════════════════════
+   CULTURE INFO + APPLICATION FORM
+════════════════════════════════════════════════════ *@
+<section class="careers-section">
+    <div class="careers-inner">
+
+        @* ── LEFT: Company Culture & Info ── *@
+        <div class="info-col reveal">
+            <h2>Join Our <span>Team</span></h2>
+            <p class="info-tagline">
+                We empower our teams and promote initiative, resourcefulness, and creativity. We invite you to come and be a part of us.
+            </p>
+
+            <div class="info-cards">
+
+                <div class="info-card">
+                    <div class="info-icon">🤝</div>
+                    <div class="info-content">
+                        <div class="info-label">Environment</div>
+                        <div class="info-value">
+                            Congenial Work Environment
+                            <span class="info-sub">We believe our strength is in our people and go beyond expectation to provide a great workplace.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📈</div>
+                    <div class="info-content">
+                        <div class="info-label">Culture</div>
+                        <div class="info-value">
+                            Continuous Improvement
+                            <span class="info-sub">Feedback is encouraged, and we actively try to transform it into action. Excellence is our journey.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🚀</div>
+                    <div class="info-content">
+                        <div class="info-label">Growth</div>
+                        <div class="info-value">
+                            Dynamic Opportunities
+                            <span class="info-sub">We offer challenging assignments with considerable scope for independent decision-making.</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        @* ── RIGHT: Job Application Form ── *@
+        <div class="form-card reveal reveal-delay-1">
+            <div class="form-title">Apply Today</div>
+            <p class="form-subtitle">Please fill up the job application form below.</p>
+
+            <form id="careersForm" asp-action="Apply" asp-controller="Careers" method="post" novalidate>
+                @Html.AntiForgeryToken()
+
+                <div class="form-row single">
+                    <div class="form-group" id="group-name">
+                        <label class="form-label" for="contactName">Name <span class="req">*</span></label>
+                        <input type="text" id="contactName" name="Name" class="form-input"
+                               placeholder="Your full name" autocomplete="name" />
+                        <span class="field-error">Please enter your name.</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" id="group-email">
+                        <label class="form-label" for="contactEmail">Email Address <span class="req">*</span></label>
+                        <input type="email" id="contactEmail" name="Email" class="form-input"
+                               placeholder="you@email.com" autocomplete="email" />
+                        <span class="field-error">Please enter a valid email.</span>
+                    </div>
+                    <div class="form-group" id="group-phone">
+                        <label class="form-label" for="contactPhone">Phone <span class="req">*</span></label>
+                        <input type="tel" id="contactPhone" name="Phone" class="form-input"
+                               placeholder="+91 XXXXX XXXXX" autocomplete="tel" />
+                        <span class="field-error">Please enter your phone number.</span>
+                    </div>
+                </div>
+
+                <div class="form-row single">
+                    <div class="form-group" id="group-department">
+                        <label class="form-label" for="contactApplyingFor">Applying For <span class="req">*</span></label>
+                        <select id="contactApplyingFor" name="ApplyingFor" class="form-select">
+                            <option value="">Select a department...</option>
+                            <option value="Business Development, Sales, Marketing">Business Development, Sales, Marketing</option>
+                            <option value="Sourcing & Purchasing">Sourcing & Purchasing</option>
+                            <option value="Research & Development">Research & Development</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Production">Production</option>
+                            <option value="Administration & HR">Administration & HR</option>
+                            <option value="Accounts">Accounts</option>
+                            <option value="Quality">Quality</option>
+                        </select>
+                        <span class="field-error">Please select a department.</span>
+                    </div>
+                </div>
+
+                <div class="form-row single">
+                    <div class="form-group" id="group-message">
+                        <label class="form-label" for="contactMessage">Message <span class="req">*</span></label>
+                        <textarea id="contactMessage" name="Message" class="form-textarea"
+                                  placeholder="Tell us about yourself and why you'd be a great fit..."></textarea>
+                        <span class="field-error">Please enter a message.</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="form-submit">
+                    Submit Application <span class="form-submit-arrow">→</span>
+                </button>
+            </form>
+
+            <div class="form-success" id="formSuccess">
+                <div class="form-success-icon">✨</div>
+                <h4>Application Sent!</h4>
+                <p>Thank you for your interest in joining us. Our HR team will review your details and get back to you soon.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+<script>
+(function () {
+    /* ── Scroll reveal ── */
+    var revealEls = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+
+    /* ── Client-side form validation ── */
+    var form = document.getElementById('careersForm');
+    if (!form) return;
+
+    function validate() {
+        var valid = true;
+
+        /* Name */
+        var nameGrp = document.getElementById('group-name');
+        var nameVal = document.getElementById('contactName').value.trim();
+        nameGrp.classList.toggle('has-error', nameVal.length < 2);
+        if (nameVal.length < 2) valid = false;
+
+        /* Email */
+        var emailGrp = document.getElementById('group-email');
+        var emailVal = document.getElementById('contactEmail').value.trim();
+        var emailOk = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/.test(emailVal);
+        emailGrp.classList.toggle('has-error', !emailOk);
+        if (!emailOk) valid = false;
+
+        /* Phone */
+        var phoneGrp = document.getElementById('group-phone');
+        var phoneVal = document.getElementById('contactPhone').value.trim();
+        phoneGrp.classList.toggle('has-error', phoneVal.length < 7);
+        if (phoneVal.length < 7) valid = false;
+
+        /* Applying For (Select) */
+        var deptGrp = document.getElementById('group-department');
+        var deptVal = document.getElementById('contactApplyingFor').value;
+        deptGrp.classList.toggle('has-error', deptVal === "");
+        if (deptVal === "") valid = false;
+
+        /* Message */
+        var msgGrp = document.getElementById('group-message');
+        var msgVal = document.getElementById('contactMessage').value.trim();
+        msgGrp.classList.toggle('has-error', msgVal.length < 5);
+        if (msgVal.length < 5) valid = false;
+
+        return valid;
+    }
+
+    /* Live clearing of errors */
+    ['contactName','contactEmail','contactPhone', 'contactApplyingFor', 'contactMessage'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if(el) {
+            el.addEventListener('input', function () {
+                this.closest('.form-group').classList.remove('has-error');
+            });
+            el.addEventListener('change', function () {
+                this.closest('.form-group').classList.remove('has-error');
+            });
+        }
+    });
+
+    form.addEventListener('submit', function (e) {
+        if (!validate()) {
+            e.preventDefault();
+            /* Scroll to first error */
+            var firstErr = form.querySelector('.has-error .form-input, .has-error .form-select, .has-error .form-textarea');
+            if (firstErr) firstErr.focus();
+        }
+        /* If valid, POST normally to the MVC action or replace with fetch API */
+    });
+
+    /* ── Optional: AJAX Submit Example ──
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!validate()) return;
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        }).then(function (r) {
+            if (r.ok) {
+                form.style.display = 'none';
+                document.getElementById('formSuccess').classList.add('visible');
+            }
+        });
+    });
+    ── */
+})();
+</script>
+}
